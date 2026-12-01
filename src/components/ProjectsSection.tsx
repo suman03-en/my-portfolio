@@ -33,11 +33,11 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
+      className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
       <Reveal>
         <SectionHeader
-        index="03"
+        index="02"
         eyebrow="Selected Work"
         title="Projects"
         description="Backend-focused systems emphasizing API design, real-time messaging, relational modeling, and protocol fundamentals."

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PROFILE } from "@/data/portfolio";
 
 const FOOTER_LINKS = [
-  { label: "Projects", href: "/#projects" },
+  { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
 ] as const;
 
@@ -25,13 +25,6 @@ export function Footer() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={PROFILE.resumeHref}
-            download
-            className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
-          >
-            Resume
-          </a>
           <a
             href={PROFILE.githubUrl}
             target="_blank"

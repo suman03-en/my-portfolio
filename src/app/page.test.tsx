@@ -1,11 +1,19 @@
 import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Navbar } from "@/components/Navbar";
 import HomePage from "./page";
 
+vi.mock("next/navigation", async () => {
+  const actual =
+    await vi.importActual<typeof import("next/navigation")>("next/navigation");
+  return {
+    ...actual,
+    usePathname: () => "/",
+  };
+});
+
 describe("Home route (/)", () => {
-  it("renders Suman Phuyal's hero heading, positioning, availability status, portrait, and resume download link", () => {
+  it("renders Suman Phuyal's hero heading, positioning, availability status, portrait, and single understated resume link", () => {
     render(<HomePage />);
 
     const hero = document.getElementById("hero");
@@ -21,6 +29,7 @@ describe("Home route (/)", () => {
     ).toBeInTheDocument();
     expect(heroQueries.getByText(/Open to opportunities/i)).toBeInTheDocument();
     expect(heroQueries.getByText(/Kathmandu, Nepal/i)).toBeInTheDocument();
+    expect(heroQueries.getByText(/AI × Backend Systems/i)).toBeInTheDocument();
 
     const portrait = heroQueries.getByRole("img", {
       name: /Portrait of Suman Phuyal/i,
@@ -30,9 +39,7 @@ describe("Home route (/)", () => {
       "suman_phuyal_photo-transparent.png",
     );
 
-    const resumeLink = heroQueries.getByRole("link", {
-      name: /Download Resume/i,
-    });
+    const resumeLink = heroQueries.getByRole("link", { name: /^Resume$/i });
     expect(resumeLink).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
     expect(resumeLink).toHaveAttribute("download");
 
@@ -46,7 +53,7 @@ describe("Home route (/)", () => {
     );
   });
 
-  it("renders primary navigation with section links, Blog route, and Resume download", () => {
+  it("renders minimalist primary navigation with only Home and Blog links (and zero Resume buttons)", () => {
     render(
       <>
         <Navbar />
@@ -60,30 +67,23 @@ describe("Home route (/)", () => {
     const brandLink = within(nav).getByRole("link", { name: /Suman Phuyal/i });
     expect(brandLink).toHaveAttribute("href", "/");
 
-    const expectedLinks: Array<[string, string]> = [
-      ["About", "/#about"],
-      ["Experience", "/#experience"],
-      ["Projects", "/#projects"],
-      ["Skills", "/#skills"],
-      ["Education", "/#education"],
-      ["Contact", "/#contact"],
-      ["Blog", "/blog"],
-    ];
+    const navLinks = within(nav).getAllByRole("link");
+    expect(navLinks).toHaveLength(3);
 
-    for (const [label, href] of expectedLinks) {
-      expect(within(nav).getByRole("link", { name: label })).toHaveAttribute(
-        "href",
-        href,
-      );
-    }
+    const homeLink = within(nav).getByRole("link", { name: "Home" });
+    expect(homeLink).toHaveAttribute("href", "/");
+    expect(homeLink).toHaveAttribute("aria-current", "page");
 
-    const navResume = within(nav).getByRole("link", { name: /Resume/i });
-    expect(navResume).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
-    expect(navResume).toHaveAttribute("download");
+    const blogLink = within(nav).getByRole("link", { name: "Blog" });
+    expect(blogLink).toHaveAttribute("href", "/blog");
+    expect(blogLink).not.toHaveAttribute("aria-current");
+
+    expect(
+      within(nav).queryByRole("link", { name: /Resume/i }),
+    ).not.toBeInTheDocument();
   });
 
-  it("toggles the mobile navigation menu open and closed via button, Escape, and link click", async () => {
-    const user = userEvent.setup();
+  it("keeps only a single Resume download link across the entire landing page", () => {
     render(
       <>
         <Navbar />
@@ -91,39 +91,8 @@ describe("Home route (/)", () => {
       </>,
     );
 
-    const toggleButton = screen.getByRole("button", { name: /Open menu/i });
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-
-    const controlsId = toggleButton.getAttribute("aria-controls");
-    expect(controlsId).toBeTruthy();
-    expect(document.getElementById(controlsId!)).not.toBeInTheDocument();
-
-    // Open mobile menu
-    await user.click(toggleButton);
-    expect(toggleButton).toHaveAttribute("aria-expanded", "true");
-    const mobileMenu = document.getElementById(controlsId!);
-    expect(mobileMenu).toBeInTheDocument();
-    expect(
-      within(mobileMenu!).getByRole("link", { name: "Blog" }),
-    ).toHaveAttribute("href", "/blog");
-    expect(
-      within(mobileMenu!).getByRole("link", { name: /Resume/i }),
-    ).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
-
-    // Escape closes mobile menu and returns focus to button
-    await user.keyboard("{Escape}");
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById(controlsId!)).not.toBeInTheDocument();
-    expect(toggleButton).toHaveFocus();
-
-    // Clicking a navigation link inside mobile menu closes it
-    await user.click(toggleButton);
-    const reopenedMenu = document.getElementById(controlsId!);
-    expect(reopenedMenu).toBeInTheDocument();
-    await user.click(
-      within(reopenedMenu!).getByRole("link", { name: "About" }),
-    );
-    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
-    expect(document.getElementById(controlsId!)).not.toBeInTheDocument();
+    const allResumeLinks = screen.getAllByRole("link", { name: /Resume/i });
+    expect(allResumeLinks).toHaveLength(1);
+    expect(allResumeLinks[0]).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
   });
 });

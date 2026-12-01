@@ -108,8 +108,8 @@ describe("Contact section on Home route (/)", () => {
       name: /Footer/i,
     });
     expect(
-      within(footerNav).getByRole("link", { name: "Projects" }),
-    ).toHaveAttribute("href", "/#projects");
+      within(footerNav).getByRole("link", { name: "Home" }),
+    ).toHaveAttribute("href", "/");
     expect(
       within(footerNav).getByRole("link", { name: "Blog" }),
     ).toHaveAttribute("href", "/blog");
@@ -120,8 +120,8 @@ describe("Contact section on Home route (/)", () => {
       within(footerNav).getByRole("link", { name: "LinkedIn" }),
     ).toHaveAttribute("href", "https://linkedin.com/in/suman-phuyal");
     expect(
-      within(footerNav).getByRole("link", { name: "Resume" }),
-    ).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
+      within(footerNav).queryByRole("link", { name: /Resume/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders Reveal children visibly with reduced-motion-safe entrance styling", () => {

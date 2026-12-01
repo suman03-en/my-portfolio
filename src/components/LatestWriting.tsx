@@ -20,7 +20,7 @@ export function LatestWriting({ posts }: LatestWritingProps) {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-16 sm:py-20"
+      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
       <Reveal>
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">

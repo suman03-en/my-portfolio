@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { AboutSection } from "@/components/AboutSection";
-import { AchievementsSection } from "@/components/AchievementsSection";
+import { BackgroundSection } from "@/components/BackgroundSection";
 import { ContactSection } from "@/components/ContactSection";
-import { EducationSection } from "@/components/EducationSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { Hero } from "@/components/Hero";
 import { LatestWriting } from "@/components/LatestWriting";
 import { ProjectsSection } from "@/components/ProjectsSection";
-import { SkillsSection } from "@/components/SkillsSection";
 import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -25,13 +22,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutSection />
       <ExperienceSection />
       <ProjectsSection />
-      <AchievementsSection />
+      <BackgroundSection />
       <LatestWriting posts={latestPosts} />
-      <SkillsSection />
-      <EducationSection />
       <ContactSection />
     </>
   );

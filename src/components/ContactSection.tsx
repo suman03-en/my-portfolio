@@ -23,7 +23,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-20 sm:py-24"
+      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
       <Reveal>
         <div className="space-y-8">

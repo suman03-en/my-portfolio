@@ -118,6 +118,21 @@ describe("Blog article route (/blog/[slug])", () => {
       const targetId = href.slice(1);
       expect(document.getElementById(targetId)).not.toBeNull();
     }
+
+    // First heading is active initially, and clicking another heading highlights it
+    const firstLink = within(tocNav).getByRole("link", {
+      name: "Listening on Raw TCP Sockets",
+    });
+    expect(firstLink).toHaveAttribute("aria-current", "location");
+
+    const keyTakeawaysLink = within(tocNav).getByRole("link", {
+      name: "Key Takeaways",
+    });
+    expect(keyTakeawaysLink).not.toHaveAttribute("aria-current");
+
+    await userEvent.click(keyTakeawaysLink);
+    expect(keyTakeawaysLink).toHaveAttribute("aria-current", "location");
+    expect(firstLink).not.toHaveAttribute("aria-current");
   });
 
   it("copies the code block text to clipboard and shows accessible copied feedback", async () => {

@@ -1,20 +1,20 @@
 import Image from "next/image";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 
 /**
  * Compact typography-first Hero section introducing Suman Phuyal,
- * his availability status, framed portrait, verified profile links, and resume download CTA.
+ * his availability status, framed portrait, profile links, and single understated Resume link.
  */
 export function Hero() {
   return (
     <section
       id="hero"
-      className="mx-auto max-w-4xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-28"
+      className="mx-auto max-w-4xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-20"
     >
-      <Reveal className="flex flex-col-reverse items-start justify-between gap-10 sm:flex-row sm:items-center">
-        <div className="min-w-0 flex-1 space-y-5">
+      <Reveal className="flex flex-col-reverse items-start justify-between gap-8 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex-1 space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111113] px-3 py-1 text-xs text-zinc-300">
             <span
               aria-hidden="true"
@@ -25,7 +25,7 @@ export function Hero() {
             </span>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
               {PROFILE.role}
             </p>
@@ -45,21 +45,12 @@ export function Hero() {
             {PROFILE.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href={PROFILE.resumeHref}
-              download
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-white"
-            >
-              <Download aria-hidden="true" className="h-4 w-4" />
-              <span>Download Resume</span>
-            </a>
-
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] px-3.5 py-2.5 text-sm text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] px-3.5 py-2 text-sm text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
             >
               <span>GitHub</span>
               <ArrowUpRight
@@ -72,13 +63,22 @@ export function Hero() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] px-3.5 py-2.5 text-sm text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#111113] px-3.5 py-2 text-sm text-zinc-200 transition-colors hover:border-white/20 hover:text-white"
             >
               <span>LinkedIn</span>
               <ArrowUpRight
                 aria-hidden="true"
                 className="h-3.5 w-3.5 text-zinc-400"
               />
+            </a>
+
+            <a
+              href={PROFILE.resumeHref}
+              download
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+            >
+              <FileText aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Resume</span>
             </a>
           </div>
 
@@ -91,12 +91,12 @@ export function Hero() {
         </div>
 
         <div className="shrink-0">
-          <div className="relative h-32 w-32 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113] sm:h-44 sm:w-44">
+          <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111113] sm:h-40 sm:w-40">
             <Image
               src={PROFILE.portraitSrc}
               alt={PROFILE.portraitAlt}
-              width={176}
-              height={176}
+              width={160}
+              height={160}
               priority
               className="h-full w-full object-cover object-top"
             />

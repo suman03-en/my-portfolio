@@ -15,7 +15,6 @@ export interface Profile {
   tagline: string;
   summary: string;
   currentlyExploring: ProfileHighlight;
-  coreDiscipline: ProfileHighlight;
   availability: string;
   location: string;
   portraitSrc: string;
@@ -77,12 +76,7 @@ export interface EducationItem {
 }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "About", href: "/#about" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Education", href: "/#education" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -96,11 +90,6 @@ export const PROFILE: Profile = {
   currentlyExploring: {
     label: "AI × Backend Systems",
     detail: "Building intelligent APIs that learn and adapt",
-  },
-  coreDiscipline: {
-    label: "Systems from the Socket Up",
-    detail:
-      "From raw TCP sockets and HTTP/1.1 parsers to production Django REST APIs, PostgreSQL modeling, and real-time WebSocket services.",
   },
   availability: "Open to opportunities",
   location: "Kathmandu, Nepal",
@@ -199,6 +188,12 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    title: "IEEE CASS Student Design Competition — Nepal Region Winner",
+    detail:
+      "Winner in the Nepal Region of the IEEE Circuits and Systems Society (CASS) Student Design Competition.",
+    year: "2025",
+  },
   {
     title: "Department Topper",
     detail:
