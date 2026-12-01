@@ -1,0 +1,151 @@
+---
+title: "Building an HTTP/1.1 Parser and Config Lexer from Scratch in Python"
+publishedAt: "2024-11-18"
+summary: "How I built a raw TCP socket server, parsed HTTP/1.1 request lines and headers manually, and wrote a RegEx-driven configuration file tokenizer in Python."
+tags:
+  - Python
+  - Systems
+  - HTTP
+published: true
+---
+
+Most backend work starts inside a web framework like Django, where request routing, header parsing, and socket management are already handled for you. To understand what actually happens beneath WSGI and ASGI, I built a custom web server in Python directly on top of TCP sockets, complete with an HTTP/1.1 request parser and a RegEx-driven configuration lexer.
+
+## Listening on Raw TCP Sockets
+
+At the transport layer, HTTP/1.1 begins as a stream of bytes arriving over a TCP connection. Using Python's standard `socket` module, the server binds to a host and port, listens for incoming connections, and reads raw byte chunks from the accepted client socket until the header terminator (`\r\n\r\n`) is reached.
+
+```python
+import socket
+
+HEADER_TERMINATOR = b"\r\n\r\n"
+
+
+def read_http_head(client_socket: socket.socket) -> tuple[bytes, bytes]:
+    """Read bytes from a TCP socket until the HTTP header boundary is found."""
+    buffer = bytearray()
+
+    while HEADER_TERMINATOR not in buffer:
+        chunk = client_socket.recv(4096)
+        if not chunk:
+            break
+        buffer.extend(chunk)
+
+    head, _, remainder = bytes(buffer).partition(HEADER_TERMINATOR)
+    return head, remainder
+```
+
+Reading in fixed-size chunks taught an important networking lesson early on: TCP is a byte stream, not a message-framed protocol. A single `recv()` call can deliver half of a request line or two pipelined requests at once, so separating the header boundary (`\r\n\r\n`) from any trailing body bytes in `remainder` is essential.
+
+## Parsing the HTTP/1.1 Request Line and Headers
+
+Once the header block is isolated and decoded, the parser splits lines on CRLF (`\r\n`). The first line contains the HTTP method, request target, and protocol version. Every subsequent line up to the blank line is a `Name: Value` header pair.
+
+### Validating Request Structure
+
+Rather than assuming well-formed input, the parser validates each part explicitly and rejects malformed requests with a `400 Bad Request` response before any route handler runs.
+
+```python
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class HttpRequest:
+    method: str
+    target: str
+    version: str
+    headers: dict[str, str]
+    body: bytes
+
+
+def parse_http_request(head: bytes, body: bytes = b"") -> HttpRequest:
+    lines = head.decode("iso-8859-1").split("\r\n")
+    if not lines or not lines[0]:
+        raise ValueError("Empty HTTP request line")
+
+    parts = lines[0].split(" ")
+    if len(parts) != 3:
+        raise ValueError(f"Malformed request line: {lines[0]!r}")
+
+    method, target, version = parts
+    if not version.startswith("HTTP/1."):
+        raise ValueError(f"Unsupported HTTP version: {version}")
+
+    headers: dict[str, str] = {}
+    for line in lines[1:]:
+        if ":" not in line:
+            raise ValueError(f"Malformed header line: {line!r}")
+        name, value = line.split(":", 1)
+        headers[name.strip().lower()] = value.strip()
+
+    return HttpRequest(
+        method=method.upper(),
+        target=target,
+        version=version,
+        headers=headers,
+        body=body,
+    )
+```
+
+Normalizing header names to lowercase makes downstream lookups predictable regardless of client casing, and checking `Content-Length` lets the server read the exact number of remaining body bytes when handling `POST` payloads.
+
+## Tokenizing Server Configs with a Custom RegEx Lexer
+
+Instead of hardcoding ports, root directories, and route mappings, the server reads an Nginx-style block configuration file. To parse nested blocks cleanly, I wrote a tokenizer using compiled regular expressions ordered by token precedence.
+
+```python
+import re
+from dataclasses import dataclass
+
+TOKEN_SPECIFICATION = [
+    ("COMMENT", r"#[^\n]*"),
+    ("LBRACE", r"\{"),
+    ("RBRACE", r"\}"),
+    ("SEMICOLON", r";"),
+    ("NUMBER", r"\d+"),
+    ("STRING", r'"[^"\n]*"'),
+    ("IDENT", r"[A-Za-z_./:-][A-Za-z0-9_./:-]*"),
+    ("NEWLINE", r"\n"),
+    ("SKIP", r"[ \t\r]+"),
+    ("MISMATCH", r"."),
+]
+
+MASTER_REGEX = re.compile(
+    "|".join(f"(?P<{name}>{pattern})" for name, pattern in TOKEN_SPECIFICATION)
+)
+
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    value: str
+    line: int
+
+
+def tokenize_config(source: str) -> list[Token]:
+    tokens: list[Token] = []
+    line = 1
+
+    for match in MASTER_REGEX.finditer(source):
+        kind = match.lastgroup
+        value = match.group()
+
+        if kind == "NEWLINE":
+            line += 1
+        elif kind in ("SKIP", "COMMENT"):
+            continue
+        elif kind == "MISMATCH":
+            raise SyntaxError(f"Unexpected character {value!r} on line {line}")
+        elif kind is not None:
+            tokens.append(Token(kind=kind, value=value.strip('"'), line=line))
+
+    return tokens
+```
+
+### From Tokens to Directives
+
+Tracking line numbers inside the lexer makes configuration errors immediately actionable before the socket server binds to a port. Separating lexical analysis (`tokenize_config`) from block parsing also keeps the parser easy to extend when adding new directives.
+
+## Key Takeaways
+
+Building an HTTP/1.1 parser and config tokenizer from scratch clarified how much subtle work production servers handle silently: framing partial TCP reads, validating malformed headers, normalizing case-insensitive fields, and reporting clear syntax errors before accepting traffic.
