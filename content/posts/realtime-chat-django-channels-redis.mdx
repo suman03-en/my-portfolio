@@ -1,0 +1,158 @@
+---
+title: "Real-Time Chat Architecture with Django Channels, WebSockets, and Redis"
+publishedAt: "2025-06-10"
+summary: "Designing asynchronous WebSocket chat rooms for ConnectHub using Django Channels, a Redis channel layer, PostgreSQL query optimization, and Docker."
+tags:
+  - Django
+  - Backend
+  - Redis
+  - Docker
+published: true
+---
+
+Standard Django views follow a synchronous request-response lifecycle: a client sends an HTTP request, Django runs a view, and the connection closes. When building ConnectHub — a social networking platform with real-time chat, user profiles, and a follow/unfollow graph — chat messages needed to reach active participants immediately over persistent WebSocket connections.
+
+## Moving from HTTP Polling to ASGI and Django Channels
+
+Django Channels extends Django beyond WSGI by routing incoming connections through ASGI. HTTP requests continue flowing to standard views, while `ws://` or `wss://` upgrade requests are routed by `ProtocolTypeRouter` to dedicated WebSocket consumers.
+
+```python
+from channels.auth import AuthMiddlewareStack
+from channels.routing import ProtocolTypeRouter, URLRouter
+from django.core.asgi import get_asgi_application
+from django.urls import path
+
+from chat.consumers import RoomConsumer
+
+application = ProtocolTypeRouter(
+    {
+        "http": get_asgi_application(),
+        "websocket": AuthMiddlewareStack(
+            URLRouter(
+                [
+                    path("ws/chat/<str:room_name>/", RoomConsumer.as_asgi()),
+                ]
+            )
+        ),
+    }
+)
+```
+
+Wrapping the WebSocket router with `AuthMiddlewareStack` preserves Django's session authentication inside `self.scope["user"]`, ensuring unauthenticated sockets can be rejected during the handshake before joining any room group.
+
+## Broadcasting Messages Across Consumers with Redis
+
+An individual WebSocket consumer only holds the socket connection for a single user. To broadcast a message to everyone in a chat room — even across multiple ASGI worker processes — consumers subscribe to named groups backed by a Redis channel layer.
+
+### Implementing the Async WebSocket Consumer
+
+Using `AsyncWebsocketConsumer` keeps socket I/O non-blocking, while database writes that rely on Django's ORM are isolated with `database_sync_to_async`.
+
+```python
+import json
+from channels.db import database_sync_to_async
+from channels.generic.websocket import AsyncWebsocketConsumer
+
+
+class RoomConsumer(AsyncWebsocketConsumer):
+    async def connect(self) -> None:
+        user = self.scope["user"]
+        if not user.is_authenticated:
+            await self.close(code=4001)
+            return
+
+        self.room_name = self.scope["url_route"]["kwargs"]["room_name"]
+        self.group_name = f"chat_{self.room_name}"
+
+        await self.channel_layer.group_add(self.group_name, self.channel_name)
+        await self.accept()
+
+    async def disconnect(self, close_code: int) -> None:
+        if hasattr(self, "group_name"):
+            await self.channel_layer.group_discard(self.group_name, self.channel_name)
+
+    async def receive(self, text_data: str) -> None:
+        payload = json.loads(text_data)
+        body = payload.get("message", "").strip()
+        if not body:
+            return
+
+        saved = await self.persist_message(self.scope["user"].id, self.room_name, body)
+        await self.channel_layer.group_send(
+            self.group_name,
+            {
+                "type": "chat.message",
+                "message": saved["body"],
+                "sender": saved["sender_username"],
+                "created_at": saved["created_at"],
+            },
+        )
+
+    async def chat_message(self, event: dict) -> None:
+        await self.send(
+            text_data=json.dumps(
+                {
+                    "message": event["message"],
+                    "sender": event["sender"],
+                    "created_at": event["created_at"],
+                }
+            )
+        )
+
+    @database_sync_to_async
+    def persist_message(self, user_id: int, room_name: str, body: str) -> dict:
+        from chat.models import Message, Room
+
+        room, _ = Room.objects.get_or_create(slug=room_name)
+        msg = Message.objects.create(
+            room=room,
+            sender_id=user_id,
+            body=body,
+        )
+        return {
+            "body": msg.body,
+            "sender_username": self.scope["user"].username,
+            "created_at": msg.created_at.isoformat(),
+        }
+```
+
+## Optimizing PostgreSQL Queries for Feeds and Chat History
+
+Real-time chat is only half of ConnectHub's data access pattern. Loading user profiles, follower lists, and room message histories can quickly trigger N+1 query cascades if related objects are accessed lazily inside serializers or templates.
+
+```python
+from chat.models import Message
+from django.db.models import QuerySet
+
+
+def get_recent_room_messages(room_slug: str, limit: int = 50) -> QuerySet[Message]:
+    return (
+        Message.objects.filter(room__slug=room_slug)
+        .select_related("sender", "room")
+        .order_by("-created_at")[:limit]
+    )
+```
+
+Pairing `select_related` on foreign-key relationships with `prefetch_related` on many-to-many follower graphs keeps query counts flat as profile and feed data grow.
+
+## Containerizing Django, PostgreSQL, and Redis with Docker
+
+Running an ASGI server alongside PostgreSQL and Redis locally works cleanly when the multi-service environment is defined declaratively in Docker.
+
+```dockerfile
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+CMD ["daphne", "-b", "0.0.0.0", "-p", "8000", "connecthub.asgi:application"]
+```
+
+Using `daphne` as the ASGI entrypoint ensures both HTTP and WebSocket traffic are served consistently across development and containerized deployments, with Redis and PostgreSQL connected via service hostnames.
