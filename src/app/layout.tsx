@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
-import { PROFILE } from "@/data/portfolio";
+import { ROOT_METADATA } from "@/lib/seo";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: `${PROFILE.name} | Backend Developer`,
-    template: `%s | ${PROFILE.name}`,
-  },
-  description: PROFILE.summary,
-  openGraph: {
-    title: `${PROFILE.name} | Backend Developer`,
-    description: PROFILE.summary,
-    type: "website",
-    locale: "en_US",
-  },
-};
+export const metadata: Metadata = ROOT_METADATA;
 
 /**
  * Root application layout configuring Geist fonts, dark minimalist theme,
@@ -44,11 +33,7 @@ export default function RootLayout({
           {children}
         </main>
 
-        <footer className="border-t border-white/[0.08] py-8">
-          <div className="mx-auto max-w-4xl px-6 text-xs text-zinc-500">
-            <p>&copy; 2026 {PROFILE.name}</p>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
