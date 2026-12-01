@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import HomePage from "../page";
-import BlogPage from "./page";
+import BlogPage, { metadata as blogMetadata } from "./page";
 
 describe("Blog route (/blog)", () => {
   it("loads published MDX posts from disk, computes reading time, and renders them newest-first", () => {
@@ -118,5 +118,14 @@ describe("Blog route (/blog)", () => {
       "href",
       "/blog/http-parser-from-scratch-python",
     );
+  });
+
+  it("exposes SEO metadata referencing the portfolio author", () => {
+    expect(blogMetadata.title).toBe("Blog");
+    expect(blogMetadata.description).toContain("Suman Phuyal");
+    expect(blogMetadata.openGraph).toMatchObject({
+      title: "Blog | Suman Phuyal",
+      type: "website",
+    });
   });
 });

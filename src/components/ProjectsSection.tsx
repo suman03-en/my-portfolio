@@ -1,6 +1,29 @@
 import { ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import {
+  PROFILE,
+  PROJECTS,
+  type ProjectStatusTone,
+} from "@/data/portfolio";
+
+const STATUS_TONE_STYLES: Record<
+  ProjectStatusTone,
+  { badge: string; showDot: boolean }
+> = {
+  live: {
+    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+    showDot: true,
+  },
+  active: {
+    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+    showDot: true,
+  },
+  archive: {
+    badge: "border-white/[0.08] bg-[#09090b] text-zinc-400",
+    showDot: false,
+  },
+};
 
 /**
  * Featured Projects section showcasing backend architecture highlights,
@@ -12,7 +35,8 @@ export function ProjectsSection() {
       id="projects"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <SectionHeader
+      <Reveal>
+        <SectionHeader
         index="03"
         eyebrow="Selected Work"
         title="Projects"
@@ -35,8 +59,7 @@ export function ProjectsSection() {
 
       <ul className="grid gap-5 md:grid-cols-2">
         {PROJECTS.map((project) => {
-          const isActiveStatus =
-            project.statusLabel === "Live" || project.statusLabel === "Active";
+          const toneStyle = STATUS_TONE_STYLES[project.status.tone];
 
           return (
             <li
@@ -58,19 +81,15 @@ export function ProjectsSection() {
 
                   <div className="flex items-center gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs ${
-                        isActiveStatus
-                          ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
-                          : "border-white/[0.08] bg-[#09090b] text-zinc-400"
-                      }`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs ${toneStyle.badge}`}
                     >
-                      {isActiveStatus ? (
+                      {toneStyle.showDot ? (
                         <span
                           aria-hidden="true"
                           className="h-1.5 w-1.5 rounded-full bg-emerald-400"
                         />
                       ) : null}
-                      <span>{project.statusLabel}</span>
+                      <span>{project.status.label}</span>
                     </span>
 
                     {project.liveUrl ? (
@@ -130,6 +149,7 @@ export function ProjectsSection() {
           );
         })}
       </ul>
+      </Reveal>
     </section>
   );
 }

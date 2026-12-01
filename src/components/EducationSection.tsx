@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { EDUCATION } from "@/data/portfolio";
 
@@ -10,12 +11,13 @@ export function EducationSection() {
       id="education"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <SectionHeader
-        index="06"
-        eyebrow="Academic Background"
-        title="Education"
-        description="Formal engineering and science education in Nepal."
-      />
+      <Reveal>
+        <SectionHeader
+          index="06"
+          eyebrow="Academic Background"
+          title="Education"
+          description="Formal engineering and science education in Nepal."
+        />
 
       <ul className="space-y-4">
         {EDUCATION.map((item) => (
@@ -50,6 +52,7 @@ export function EducationSection() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }
