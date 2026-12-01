@@ -8,17 +8,21 @@ describe("Home route (/)", () => {
   it("renders Suman Phuyal's hero heading, positioning, availability status, portrait, and resume download link", () => {
     render(<HomePage />);
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: /Suman Phuyal/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Backend Developer/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/I engineer systems from the socket up\./i),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Open to opportunities/i)).toBeInTheDocument();
-    expect(screen.getByText(/Kathmandu, Nepal/i)).toBeInTheDocument();
+    const hero = document.getElementById("hero");
+    expect(hero).toBeInTheDocument();
+    const heroQueries = within(hero!);
 
-    const portrait = screen.getByRole("img", {
+    expect(
+      heroQueries.getByRole("heading", { level: 1, name: /Suman Phuyal/i }),
+    ).toBeInTheDocument();
+    expect(heroQueries.getByText(/Backend Developer/i)).toBeInTheDocument();
+    expect(
+      heroQueries.getByText(/I engineer systems from the socket up\./i),
+    ).toBeInTheDocument();
+    expect(heroQueries.getByText(/Open to opportunities/i)).toBeInTheDocument();
+    expect(heroQueries.getByText(/Kathmandu, Nepal/i)).toBeInTheDocument();
+
+    const portrait = heroQueries.getByRole("img", {
       name: /Portrait of Suman Phuyal/i,
     });
     expect(portrait).toBeInTheDocument();
@@ -26,14 +30,16 @@ describe("Home route (/)", () => {
       "suman_phuyal_photo-transparent.png",
     );
 
-    const resumeLink = screen.getByRole("link", { name: /Download Resume/i });
+    const resumeLink = heroQueries.getByRole("link", {
+      name: /Download Resume/i,
+    });
     expect(resumeLink).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
     expect(resumeLink).toHaveAttribute("download");
 
-    const githubLink = screen.getByRole("link", { name: /GitHub/i });
+    const githubLink = heroQueries.getByRole("link", { name: /GitHub/i });
     expect(githubLink).toHaveAttribute("href", "https://github.com/suman03-en");
 
-    const linkedinLink = screen.getByRole("link", { name: /LinkedIn/i });
+    const linkedinLink = heroQueries.getByRole("link", { name: /LinkedIn/i });
     expect(linkedinLink).toHaveAttribute(
       "href",
       "https://linkedin.com/in/suman-phuyal",
