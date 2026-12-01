@@ -30,10 +30,16 @@ describe("Home route (/)", () => {
     expect(resumeLink).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
     expect(resumeLink).toHaveAttribute("download");
 
-    const githubLink = screen.getByRole("link", { name: /GitHub/i });
+    const heroSection = screen
+      .getByRole("heading", { level: 1, name: /Suman Phuyal/i })
+      .closest("section");
+    expect(heroSection).not.toBeNull();
+    const heroScope = within(heroSection!);
+
+    const githubLink = heroScope.getByRole("link", { name: /GitHub/i });
     expect(githubLink).toHaveAttribute("href", "https://github.com/suman03-en");
 
-    const linkedinLink = screen.getByRole("link", { name: /LinkedIn/i });
+    const linkedinLink = heroScope.getByRole("link", { name: /LinkedIn/i });
     expect(linkedinLink).toHaveAttribute(
       "href",
       "https://linkedin.com/in/suman-phuyal",
