@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 
 /**
@@ -12,7 +13,7 @@ export function Hero() {
       id="hero"
       className="mx-auto max-w-4xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-28"
     >
-      <div className="animate-fade-up flex flex-col-reverse items-start justify-between gap-10 sm:flex-row sm:items-center">
+      <Reveal className="flex flex-col-reverse items-start justify-between gap-10 sm:flex-row sm:items-center">
         <div className="min-w-0 flex-1 space-y-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111113] px-3 py-1 text-xs text-zinc-300">
             <span
@@ -101,7 +102,7 @@ export function Hero() {
             />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

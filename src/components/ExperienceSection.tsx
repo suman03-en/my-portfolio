@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { EXPERIENCES } from "@/data/portfolio";
 
@@ -10,12 +11,13 @@ export function ExperienceSection() {
       id="experience"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <SectionHeader
-        index="02"
-        eyebrow="Track Record"
-        title="Experience"
-        description="Practical backend engineering across production Django APIs, database modeling, and low-level networking."
-      />
+      <Reveal>
+        <SectionHeader
+          index="02"
+          eyebrow="Track Record"
+          title="Experience"
+          description="Practical backend engineering across production Django APIs, database modeling, and low-level networking."
+        />
 
       <ul className="space-y-6">
         {EXPERIENCES.map((item) => (
@@ -74,6 +76,7 @@ export function ExperienceSection() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }

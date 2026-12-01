@@ -1,16 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentPropsWithoutRef,
-} from "react";
+import { useRef, type ComponentPropsWithoutRef } from "react";
 import { Check, Copy } from "lucide-react";
-
-type CopyState = "idle" | "copied" | "error";
-
-const RESET_DELAY_MS = 2200;
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
 interface CodeBlockProps extends ComponentPropsWithoutRef<"pre"> {
   "data-language"?: string;
@@ -27,43 +19,8 @@ export function CodeBlock({
   "data-language": language,
   ...props
 }: CodeBlockProps) {
-  const [copyState, setCopyState] = useState<CopyState>("idle");
-  const [statusMessage, setStatusMessage] = useState("");
   const preRef = useRef<HTMLPreElement | null>(null);
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastMessageRef = useRef("");
-
-  useEffect(() => {
-    return () => {
-      if (resetTimerRef.current) {
-        clearTimeout(resetTimerRef.current);
-      }
-    };
-  }, []);
-
-  function announceStatus(
-    nextState: Exclude<CopyState, "idle">,
-    baseMessage: string,
-  ) {
-    if (resetTimerRef.current) {
-      clearTimeout(resetTimerRef.current);
-    }
-
-    // Append NBSP on repeated identical announcements so screen readers re-announce.
-    const nextMessage =
-      baseMessage === lastMessageRef.current
-        ? `${baseMessage}\u00A0`
-        : baseMessage;
-    lastMessageRef.current = nextMessage;
-
-    setCopyState(nextState);
-    setStatusMessage(nextMessage);
-
-    resetTimerRef.current = setTimeout(() => {
-      setCopyState("idle");
-      setStatusMessage("");
-    }, RESET_DELAY_MS);
-  }
+  const { copyState, statusMessage, copy } = useCopyToClipboard();
 
   async function handleCopy() {
     const codeText = (
@@ -72,19 +29,10 @@ export function CodeBlock({
       ""
     ).trim();
 
-    if (!codeText) {
-      return;
-    }
-
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard API unavailable");
-      }
-      await navigator.clipboard.writeText(codeText);
-      announceStatus("copied", "Copied code to clipboard.");
-    } catch {
-      announceStatus("error", "Copy failed.");
-    }
+    await copy(codeText, {
+      successMessage: "Copied code to clipboard.",
+      errorMessage: "Copy failed.",
+    });
   }
 
   return (

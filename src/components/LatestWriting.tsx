@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { formatPostDate, type BlogPostMeta } from "@/lib/blog-shared";
 
 interface LatestWritingProps {
@@ -21,7 +22,8 @@ export function LatestWriting({ posts }: LatestWritingProps) {
       aria-labelledby="writing-heading"
       className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <Reveal>
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             Technical Notes
@@ -88,6 +90,7 @@ export function LatestWriting({ posts }: LatestWritingProps) {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }

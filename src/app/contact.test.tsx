@@ -66,6 +66,13 @@ describe("Contact section on Home route (/)", () => {
     const liveStatus = screen.getByRole("status");
     expect(liveStatus).toHaveAttribute("aria-live", "polite");
     expect(liveStatus).toHaveTextContent(/Copied/i);
+    const firstAnnouncement = liveStatus.textContent;
+
+    // Repeat copy produces a distinct live-region text so screen readers re-announce
+    await user.click(screen.getByRole("button", { name: /Copied/i }));
+    expect(writeTextSpy).toHaveBeenCalledTimes(2);
+    expect(liveStatus.textContent).not.toBe(firstAnnouncement);
+    expect(liveStatus).toHaveTextContent(/Copied/i);
 
     writeTextSpy.mockRestore();
   });

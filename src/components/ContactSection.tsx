@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
-
-type CopyState = "idle" | "copied" | "error";
-
-const RESET_DELAY_MS = 2200;
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
 /**
  * Frictionless Contact section (#contact) featuring a one-click Copy Email
@@ -15,51 +11,13 @@ const RESET_DELAY_MS = 2200;
  * LinkedIn, and GitHub links.
  */
 export function ContactSection() {
-  const [copyState, setCopyState] = useState<CopyState>("idle");
-  const [statusMessage, setStatusMessage] = useState("");
-  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastMessageRef = useRef("");
-
-  useEffect(() => {
-    return () => {
-      if (resetTimerRef.current) {
-        clearTimeout(resetTimerRef.current);
-      }
-    };
-  }, []);
-
-  function announceStatus(nextState: Exclude<CopyState, "idle">, baseMessage: string) {
-    if (resetTimerRef.current) {
-      clearTimeout(resetTimerRef.current);
-    }
-
-    // Append NBSP on repeated identical announcements so screen readers re-announce.
-    const nextMessage =
-      baseMessage === lastMessageRef.current ? `${baseMessage}\u00A0` : baseMessage;
-    lastMessageRef.current = nextMessage;
-
-    setCopyState(nextState);
-    setStatusMessage(nextMessage);
-
-    resetTimerRef.current = setTimeout(() => {
-      setCopyState("idle");
-      setStatusMessage("");
-    }, RESET_DELAY_MS);
-  }
+  const { copyState, statusMessage, copy } = useCopyToClipboard();
 
   async function handleCopyEmail() {
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard API unavailable");
-      }
-      await navigator.clipboard.writeText(PROFILE.email);
-      announceStatus("copied", `Copied ${PROFILE.email} to clipboard.`);
-    } catch {
-      announceStatus(
-        "error",
-        `Copy failed. Use the email link for ${PROFILE.email}.`,
-      );
-    }
+    await copy(PROFILE.email, {
+      successMessage: `Copied ${PROFILE.email} to clipboard.`,
+      errorMessage: `Copy failed. Use the email link for ${PROFILE.email}.`,
+    });
   }
 
   return (

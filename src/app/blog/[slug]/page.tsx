@@ -12,7 +12,6 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { TableOfContents } from "@/components/TableOfContents";
 import { PROFILE } from "@/data/portfolio";
 import {
-  extractHeadings,
   formatPostDate,
   getAllPostSlugs,
   getPostBySlug,
@@ -132,9 +131,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const headings =
-    post.headings.length > 0 ? post.headings : extractHeadings(post.content);
-
   const { content } = await compileMDX({
     source: post.content,
     components: mdxComponents,
@@ -205,7 +201,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="mt-8 max-w-none">{content}</div>
         </article>
 
-        <TableOfContents headings={headings} />
+        <TableOfContents headings={post.headings} />
       </div>
     </div>
   );

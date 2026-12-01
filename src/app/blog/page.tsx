@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { BlogFilterList } from "@/components/BlogFilterList";
+import { PROFILE } from "@/data/portfolio";
 import { getAllPosts } from "@/lib/blog";
+
+const BLOG_DESCRIPTION = `Technical writing by ${PROFILE.name} on backend systems, HTTP parsers, Django Channels, WebSockets, and databases.`;
 
 export const metadata: Metadata = {
   title: "Blog",
-  description:
-    "Technical writing by Suman Phuyal on backend systems, HTTP parsers, Django Channels, WebSockets, and databases.",
+  description: BLOG_DESCRIPTION,
   openGraph: {
-    title: "Blog | Suman Phuyal",
-    description:
-      "Technical writing by Suman Phuyal on backend systems, HTTP parsers, Django Channels, WebSockets, and databases.",
+    title: `Blog | ${PROFILE.name}`,
+    description: BLOG_DESCRIPTION,
     type: "website",
   },
 };

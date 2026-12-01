@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SKILL_CLUSTERS } from "@/data/portfolio";
 
@@ -10,12 +11,13 @@ export function SkillsSection() {
       id="skills"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <SectionHeader
-        index="05"
-        eyebrow="Toolkit"
-        title="Technical Skills"
-        description="Core languages, backend frameworks, infrastructure tools, and data libraries."
-      />
+      <Reveal>
+        <SectionHeader
+          index="05"
+          eyebrow="Toolkit"
+          title="Technical Skills"
+          description="Core languages, backend frameworks, infrastructure tools, and data libraries."
+        />
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {SKILL_CLUSTERS.map((cluster) => (
@@ -48,6 +50,7 @@ export function SkillsSection() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }

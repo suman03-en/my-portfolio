@@ -19,6 +19,14 @@ describe("Home route portfolio sections (/)", () => {
         /Building intelligent APIs that learn and adapt/i,
       ),
     ).toBeInTheDocument();
+    expect(
+      within(aboutSection!).getByText(/Systems from the Socket Up/i),
+    ).toBeInTheDocument();
+    expect(
+      within(aboutSection!).getByText(
+        /From raw TCP sockets and HTTP\/1\.1 parsers to production Django REST APIs, PostgreSQL modeling, and real-time WebSocket services\./i,
+      ),
+    ).toBeInTheDocument();
 
     const experienceSection = document.getElementById("experience");
     expect(experienceSection).toBeInTheDocument();
@@ -112,36 +120,31 @@ describe("Home route portfolio sections (/)", () => {
     );
 
     // ConnectHub, Gradus, Custom Web Server
-    expect(
-      within(projectsSection!).getByRole("heading", {
-        level: 3,
-        name: /ConnectHub/i,
-      }),
-    ).toBeInTheDocument();
+    const connectHubCard = within(projectsSection!)
+      .getByRole("heading", { level: 3, name: /ConnectHub/i })
+      .closest("li")!;
+    expect(within(connectHubCard).getByText("Active")).toBeInTheDocument();
     expect(
       within(projectsSection!).getByText(
         /Asynchronous WebSocket chat rooms powered by Django Channels and Redis channel layers/i,
       ),
     ).toBeInTheDocument();
 
-    expect(
-      within(projectsSection!).getByRole("heading", {
-        level: 3,
-        name: /Gradus/i,
-      }),
-    ).toBeInTheDocument();
+    const gradusCard = within(projectsSection!)
+      .getByRole("heading", { level: 3, name: /Gradus/i })
+      .closest("li")!;
+    expect(within(gradusCard).getByText("Active")).toBeInTheDocument();
+    expect(within(gradusCard).queryByText("Live")).not.toBeInTheDocument();
     expect(
       within(projectsSection!).getByText(
         /Role-based access separating student grade views from teacher evaluation dashboards/i,
       ),
     ).toBeInTheDocument();
 
-    expect(
-      within(projectsSection!).getByRole("heading", {
-        level: 3,
-        name: /Custom Web Server/i,
-      }),
-    ).toBeInTheDocument();
+    const customServerCard = within(projectsSection!)
+      .getByRole("heading", { level: 3, name: /Custom Web Server/i })
+      .closest("li")!;
+    expect(within(customServerCard).getByText("2024")).toBeInTheDocument();
     expect(
       within(projectsSection!).getByText(
         /Manual TCP socket handling and HTTP\/1\.1 request line & header parsing/i,
@@ -307,5 +310,29 @@ describe("Home route portfolio sections (/)", () => {
     expect(
       within(educationSection!).getAllByText(/Kathmandu, Nepal/i),
     ).toHaveLength(2);
+  });
+
+  it("applies reduced-motion-safe Reveal entrance styling consistently across all main portfolio sections", () => {
+    render(<HomePage />);
+
+    const sectionIds = [
+      "hero",
+      "about",
+      "experience",
+      "projects",
+      "achievements",
+      "writing",
+      "skills",
+      "education",
+      "contact",
+    ];
+
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      expect(section).toBeInTheDocument();
+      const revealWrapper = section!.querySelector(".animate-fade-up");
+      expect(revealWrapper).not.toBeNull();
+      expect(revealWrapper).toBeVisible();
+    }
   });
 });

@@ -3,16 +3,19 @@ export interface NavLink {
   href: string;
 }
 
+export interface ProfileHighlight {
+  label: string;
+  detail: string;
+}
+
 export interface Profile {
   name: string;
   initials: string;
   role: string;
   tagline: string;
   summary: string;
-  currentlyExploring: {
-    label: string;
-    detail: string;
-  };
+  currentlyExploring: ProfileHighlight;
+  coreDiscipline: ProfileHighlight;
   availability: string;
   location: string;
   portraitSrc: string;
@@ -34,6 +37,13 @@ export interface ExperienceItem {
   tags: string[];
 }
 
+export type ProjectStatusTone = "live" | "active" | "archive";
+
+export interface ProjectStatus {
+  label: string;
+  tone: ProjectStatusTone;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -43,7 +53,7 @@ export interface ProjectItem {
   tags: string[];
   featured?: boolean;
   liveUrl?: string;
-  statusLabel: string;
+  status: ProjectStatus;
 }
 
 export interface AchievementItem {
@@ -86,6 +96,11 @@ export const PROFILE: Profile = {
   currentlyExploring: {
     label: "AI × Backend Systems",
     detail: "Building intelligent APIs that learn and adapt",
+  },
+  coreDiscipline: {
+    label: "Systems from the Socket Up",
+    detail:
+      "From raw TCP sockets and HTTP/1.1 parsers to production Django REST APIs, PostgreSQL modeling, and real-time WebSocket services.",
   },
   availability: "Open to opportunities",
   location: "Kathmandu, Nepal",
@@ -140,7 +155,7 @@ export const PROJECTS: ProjectItem[] = [
     tags: ["Django", "PostgreSQL", "Discord Webhooks"],
     featured: true,
     liveUrl: "https://teacher2discord.onrender.com",
-    statusLabel: "Live",
+    status: { label: "Live", tone: "live" },
   },
   {
     slug: "connecthub",
@@ -153,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
       "Containerized multi-service workflow with Docker and PostgreSQL",
     ],
     tags: ["Django Channels", "WebSocket", "Redis", "PostgreSQL", "Docker"],
-    statusLabel: "Active",
+    status: { label: "Active", tone: "active" },
   },
   {
     slug: "gradus",
@@ -166,7 +181,7 @@ export const PROJECTS: ProjectItem[] = [
       "REST API backend backed by Django and PostgreSQL with a React frontend",
     ],
     tags: ["Django", "REST API", "React", "PostgreSQL"],
-    statusLabel: "Live",
+    status: { label: "Active", tone: "active" },
   },
   {
     slug: "custom-web-server",
@@ -179,7 +194,7 @@ export const PROJECTS: ProjectItem[] = [
       "Custom RegEx-driven configuration file lexer and tokenizer",
     ],
     tags: ["Python", "Sockets", "RegEx", "HTTP"],
-    statusLabel: "2024",
+    status: { label: "2024", tone: "archive" },
   },
 ];
 

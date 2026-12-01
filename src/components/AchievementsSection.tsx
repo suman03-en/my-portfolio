@@ -1,4 +1,5 @@
 import { Award } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ACHIEVEMENTS } from "@/data/portfolio";
 
@@ -11,12 +12,13 @@ export function AchievementsSection() {
       id="achievements"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-16 sm:py-20"
     >
-      <SectionHeader
-        index="04"
-        eyebrow="Recognition"
-        title="Honors & Achievements"
-        description="Academic distinctions and merit scholarships awarded during undergraduate and secondary studies."
-      />
+      <Reveal>
+        <SectionHeader
+          index="04"
+          eyebrow="Recognition"
+          title="Honors & Achievements"
+          description="Academic distinctions and merit scholarships awarded during undergraduate and secondary studies."
+        />
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {ACHIEVEMENTS.map((item) => (
@@ -45,6 +47,7 @@ export function AchievementsSection() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   );
 }
