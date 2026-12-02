@@ -84,7 +84,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="shrink-0 self-center sm:self-auto">
+        <div className="shrink-0 self-start sm:self-auto">
           <div className="relative h-60 w-48 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#18181c] to-[#111113] sm:h-72 sm:w-56 md:h-80 md:w-64">
             <Image
               src={PROFILE.portraitSrc}

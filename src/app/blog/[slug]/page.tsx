@@ -9,7 +9,10 @@ import { createHighlighter } from "shiki";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import type { ComponentPropsWithoutRef } from "react";
 import { CodeBlock } from "@/components/CodeBlock";
-import { TableOfContents } from "@/components/TableOfContents";
+import {
+  MobileTableOfContents,
+  TableOfContents,
+} from "@/components/TableOfContents";
 import { PROFILE } from "@/data/portfolio";
 import {
   formatPostDate,
@@ -204,6 +207,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </ul>
           </header>
+
+          <MobileTableOfContents headings={post.headings} />
 
           <div className="mt-8 max-w-none">{content}</div>
         </article>

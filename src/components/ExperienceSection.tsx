@@ -22,7 +22,7 @@ export function ExperienceSection() {
               className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.16]"
             >
               <div>
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <h3 className="text-base font-semibold tracking-tight text-zinc-100">
                       {item.role}

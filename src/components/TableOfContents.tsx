@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import type { BlogHeading } from "@/lib/blog-shared";
 
 interface TableOfContentsProps {
   headings: BlogHeading[];
 }
 
-export function TableOfContents({ headings }: TableOfContentsProps) {
+function useActiveHeading(headings: BlogHeading[]) {
   const [activeSlug, setActiveSlug] = useState<string>(
     headings[0]?.slug ?? "",
   );
@@ -89,6 +90,107 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     return () => window.removeEventListener("scroll", updateFromScroll);
   }, [headings]);
 
+  return { activeSlug, setActiveSlug };
+}
+
+function TocLinks({
+  headings,
+  activeSlug,
+  onSelect,
+  variant,
+}: {
+  headings: BlogHeading[];
+  activeSlug: string;
+  onSelect: (slug: string) => void;
+  variant: "desktop" | "mobile";
+}) {
+  return (
+    <ul className="space-y-2 text-xs">
+      {headings.map((heading) => {
+        const isActive = activeSlug === heading.slug;
+
+        if (variant === "mobile") {
+          return (
+            <li
+              key={heading.slug}
+              className={heading.level === 3 ? "pl-3" : undefined}
+            >
+              <a
+                href={`#${heading.slug}`}
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => onSelect(heading.slug)}
+                className={`flex min-h-10 items-center rounded-md px-2 py-1 leading-relaxed transition-colors ${
+                  isActive
+                    ? "bg-emerald-500/10 font-medium text-emerald-300"
+                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
+                }`}
+              >
+                {heading.text}
+              </a>
+            </li>
+          );
+        }
+
+        return (
+          <li
+            key={heading.slug}
+            className={heading.level === 3 ? "pl-3" : undefined}
+          >
+            <a
+              href={`#${heading.slug}`}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => onSelect(heading.slug)}
+              className={`block border-l-2 -ml-[17px] pl-[15px] leading-relaxed transition-colors ${
+                heading.level === 3 ? "-ml-[29px] pl-[27px]" : ""
+              } ${
+                isActive
+                  ? "border-emerald-400 font-medium text-zinc-50"
+                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+              }`}
+            >
+              {heading.text}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function MobileTableOfContents({ headings }: TableOfContentsProps) {
+  const { activeSlug, setActiveSlug } = useActiveHeading(headings);
+
+  if (headings.length === 0) {
+    return null;
+  }
+
+  return (
+    <details className="group mt-6 rounded-xl border border-white/[0.08] bg-[#111113] lg:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-zinc-300 [&::-webkit-details-marker]:hidden">
+        <span>On this page</span>
+        <ChevronDown
+          aria-hidden="true"
+          className="h-4 w-4 text-zinc-400 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <nav
+        aria-label="On this page"
+        className="border-t border-white/[0.08] px-3 py-3"
+      >
+        <TocLinks
+          headings={headings}
+          activeSlug={activeSlug}
+          onSelect={setActiveSlug}
+          variant="mobile"
+        />
+      </nav>
+    </details>
+  );
+}
+
+export function TableOfContents({ headings }: TableOfContentsProps) {
+  const { activeSlug, setActiveSlug } = useActiveHeading(headings);
+
   if (headings.length === 0) {
     return null;
   }
@@ -102,33 +204,12 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
         <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
           On this page
         </p>
-        <ul className="space-y-2 text-xs">
-          {headings.map((heading) => {
-            const isActive = activeSlug === heading.slug;
-
-            return (
-              <li
-                key={heading.slug}
-                className={heading.level === 3 ? "pl-3" : undefined}
-              >
-                <a
-                  href={`#${heading.slug}`}
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={() => setActiveSlug(heading.slug)}
-                  className={`block border-l-2 -ml-[17px] pl-[15px] leading-relaxed transition-colors ${
-                    heading.level === 3 ? "-ml-[29px] pl-[27px]" : ""
-                  } ${
-                    isActive
-                      ? "border-emerald-400 font-medium text-zinc-50"
-                      : "border-transparent text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  {heading.text}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <TocLinks
+          headings={headings}
+          activeSlug={activeSlug}
+          onSelect={setActiveSlug}
+          variant="desktop"
+        />
       </nav>
     </aside>
   );

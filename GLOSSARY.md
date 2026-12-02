@@ -25,5 +25,5 @@ The single downloadable PDF curriculum vitae link presented exclusively in the H
 _Avoid_: CV Button, Duplicate Resume Links
 
 **On This Page**:
-The sticky article sidebar Table of Contents that highlights whichever heading is currently active in the reader's viewport.
+The article Table of Contents — a sticky sidebar on desktop and a collapsible drawer on mobile — that highlights whichever heading is currently active in the reader's viewport.
 _Avoid_: Outline, Anchor List

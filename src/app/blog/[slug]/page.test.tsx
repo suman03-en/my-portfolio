@@ -133,6 +133,17 @@ describe("Blog article route (/blog/[slug])", () => {
     await userEvent.click(keyTakeawaysLink);
     expect(keyTakeawaysLink).toHaveAttribute("aria-current", "location");
     expect(firstLink).not.toHaveAttribute("aria-current");
+
+    // Mobile collapsible "On this page" drawer renders heading links and highlights active heading
+    const mobileTocNav = screen.getByRole("navigation", {
+      name: /^On this page$/i,
+    });
+    const mobileKeyTakeaways = within(mobileTocNav).getByRole("link", {
+      name: "Key Takeaways",
+    });
+    expect(mobileKeyTakeaways).toHaveAttribute("href", "#key-takeaways");
+    await userEvent.click(mobileKeyTakeaways);
+    expect(mobileKeyTakeaways).toHaveAttribute("aria-current", "location");
   });
 
   it("copies the code block text to clipboard and shows accessible copied feedback", async () => {

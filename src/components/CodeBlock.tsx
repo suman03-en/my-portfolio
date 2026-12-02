@@ -44,7 +44,7 @@ export function CodeBlock({
             onClick={handleCopy}
             data-copied={copyState === "copied" ? "" : undefined}
             data-failed={copyState === "error" ? "" : undefined}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#09090b] px-2.5 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white data-[copied]:border-emerald-500/40 data-[copied]:text-emerald-300 data-[failed]:border-rose-500/40 data-[failed]:text-rose-300"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#09090b] px-2.5 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white data-[copied]:border-emerald-500/40 data-[copied]:text-emerald-300 data-[failed]:border-rose-500/40 data-[failed]:text-rose-300 sm:min-h-8"
           >
             {copyState === "copied" ? (
               <>
