@@ -2,9 +2,6 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { EXPERIENCES } from "@/data/portfolio";
 
-/**
- * Compact side-by-side Experience section displaying internship and self-driven backend milestones.
- */
 export function ExperienceSection() {
   return (
     <section

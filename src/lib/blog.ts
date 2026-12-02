@@ -17,8 +17,11 @@ export {
   type BlogPostMeta,
 };
 
-const POSTS_DIRECTORY = path.join(process.cwd(), "content", "posts");
 const WORDS_PER_MINUTE = 200;
+
+function getPostsDirectory(): string {
+  return path.join(process.cwd(), "content", "posts");
+}
 
 function normalizeDateInput(value: unknown): string {
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
@@ -179,13 +182,8 @@ function parsePostFile(filePath: string, slug: string): BlogPost {
   };
 }
 
-/**
- * Reads all published MDX posts from disk, validates frontmatter,
- * computes reading time and headings, and sorts newest-first.
- */
-export function getAllPosts(
-  postsDirectory: string = POSTS_DIRECTORY,
-): BlogPostMeta[] {
+export function getAllPosts(): BlogPostMeta[] {
+  const postsDirectory = getPostsDirectory();
   if (!fs.existsSync(postsDirectory)) {
     return [];
   }
@@ -198,7 +196,7 @@ export function getAllPosts(
 
   for (const entry of entries) {
     const slug = entry.name.replace(/\.mdx$/, "");
-    const fullPath = path.join(postsDirectory, entry.name);
+    const fullPath = path.join(process.cwd(), "content", "posts", entry.name);
     const { content: _content, ...meta } = parsePostFile(fullPath, slug);
 
     if (meta.published) {
@@ -211,18 +209,12 @@ export function getAllPosts(
   );
 }
 
-/**
- * Returns a single published post by slug, or null if missing or unpublished.
- */
-export function getPostBySlug(
-  slug: string,
-  postsDirectory: string = POSTS_DIRECTORY,
-): BlogPost | null {
+export function getPostBySlug(slug: string): BlogPost | null {
   if (!/^[a-z0-9-]+$/i.test(slug)) {
     return null;
   }
 
-  const filePath = path.join(postsDirectory, `${slug}.mdx`);
+  const filePath = path.join(process.cwd(), "content", "posts", `${slug}.mdx`);
   if (!fs.existsSync(filePath)) {
     return null;
   }
@@ -231,11 +223,6 @@ export function getPostBySlug(
   return post.published ? post : null;
 }
 
-/**
- * Returns slugs for all published posts (used for static route generation).
- */
-export function getAllPostSlugs(
-  postsDirectory: string = POSTS_DIRECTORY,
-): string[] {
-  return getAllPosts(postsDirectory).map((post) => post.slug);
+export function getAllPostSlugs(): string[] {
+  return getAllPosts().map((post) => post.slug);
 }

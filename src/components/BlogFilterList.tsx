@@ -11,9 +11,6 @@ interface BlogFilterListProps {
 
 const ALL_TAG = "All";
 
-/**
- * Interactive blog index list with client-side tag filtering.
- */
 export function BlogFilterList({ posts }: BlogFilterListProps) {
   const [selectedTag, setSelectedTag] = useState<string>(ALL_TAG);
 

@@ -7,10 +7,6 @@ import {
   SKILL_CLUSTERS,
 } from "@/data/portfolio";
 
-/**
- * Consolidated Background section pairing Honors & Achievements, Technical Skills,
- * and Education into a single calm, scannable layout on Home (/).
- */
 export function BackgroundSection() {
   return (
     <section

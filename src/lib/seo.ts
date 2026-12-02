@@ -1,20 +1,29 @@
 import type { Metadata } from "next";
 import { PROFILE } from "@/data/portfolio";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
+function resolveSiteUrl(): URL {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+  ];
 
-/**
- * Shared root SEO and OpenGraph metadata defaults inherited across `/`, `/blog`,
- * and `/blog/[slug]`.
- */
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    try {
+      return new URL(candidate);
+    } catch {
+      // Ignore malformed environment overrides and fall through safely.
+    }
+  }
+
+  return new URL("http://localhost:3000");
+}
+
 export const ROOT_METADATA: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: resolveSiteUrl(),
   title: {
     default: `${PROFILE.name} | Backend Developer`,
     template: `%s | ${PROFILE.name}`,

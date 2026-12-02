@@ -1,14 +1,6 @@
 import Link from "next/link";
-import { PROFILE } from "@/data/portfolio";
+import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
-const FOOTER_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Blog", href: "/blog" },
-] as const;
-
-/**
- * Minimalist site footer with verified copyright attribution and quick links.
- */
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] py-10">
@@ -16,7 +8,7 @@ export function Footer() {
         <p>&copy; 2026 {PROFILE.name} — Crafted with creativity and code.</p>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-4">
-          {FOOTER_LINKS.map((item) => (
+          {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}

@@ -15,9 +15,6 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Blog index route (/blog) displaying published technical articles with tag filtering.
- */
 export default function BlogPage() {
   const posts = getAllPosts();
 

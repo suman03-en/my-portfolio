@@ -5,11 +5,6 @@ import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
-/**
- * Frictionless Contact section (#contact) featuring a one-click Copy Email
- * button with accessible live-region feedback alongside direct Email, Phone,
- * LinkedIn, and GitHub links.
- */
 export function ContactSection() {
   const { copyState, statusMessage, copy } = useCopyToClipboard();
 

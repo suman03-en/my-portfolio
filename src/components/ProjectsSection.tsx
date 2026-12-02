@@ -7,28 +7,23 @@ import {
   type ProjectStatusTone,
 } from "@/data/portfolio";
 
+const EMERALD_TONE_STYLE = {
+  badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+  showDot: true,
+};
+
 const STATUS_TONE_STYLES: Record<
   ProjectStatusTone,
   { badge: string; showDot: boolean }
 > = {
-  live: {
-    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
-    showDot: true,
-  },
-  active: {
-    badge: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
-    showDot: true,
-  },
+  live: EMERALD_TONE_STYLE,
+  active: EMERALD_TONE_STYLE,
   archive: {
     badge: "border-white/[0.08] bg-[#09090b] text-zinc-400",
     showDot: false,
   },
 };
 
-/**
- * Featured Projects section showcasing backend architecture highlights,
- * verified live links, and honest availability indicators.
- */
 export function ProjectsSection() {
   return (
     <section

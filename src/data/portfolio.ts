@@ -3,18 +3,13 @@ export interface NavLink {
   href: string;
 }
 
-export interface ProfileHighlight {
-  label: string;
-  detail: string;
-}
-
 export interface Profile {
   name: string;
   initials: string;
   role: string;
   tagline: string;
   summary: string;
-  currentlyExploring: ProfileHighlight;
+  currentlyExploring: string;
   availability: string;
   location: string;
   portraitSrc: string;
@@ -87,10 +82,7 @@ export const PROFILE: Profile = {
   tagline: "I engineer systems from the socket up.",
   summary:
     "Electronics, Communication & Information Engineering student at IOE Thapathali Campus — building from raw sockets and HTTP parsers to production Django APIs and real-time systems.",
-  currentlyExploring: {
-    label: "AI × Backend Systems",
-    detail: "Building intelligent APIs that learn and adapt",
-  },
+  currentlyExploring: "AI × Backend Systems",
   availability: "Open to opportunities",
   location: "Kathmandu, Nepal",
   portraitSrc: "/suman_phuyal_photo-transparent.png",

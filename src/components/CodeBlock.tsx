@@ -9,10 +9,6 @@ interface CodeBlockProps extends ComponentPropsWithoutRef<"pre"> {
   "data-theme"?: string;
 }
 
-/**
- * Custom MDX <pre> wrapper displaying language metadata and a one-click
- * Copy Code button with accessible live-region feedback.
- */
 export function CodeBlock({
   children,
   className,

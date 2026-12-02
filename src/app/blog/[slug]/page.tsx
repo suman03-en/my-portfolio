@@ -83,6 +83,20 @@ const mdxComponents = {
   },
 };
 
+let cachedHighlighterPromise: ReturnType<typeof createHighlighter> | null = null;
+
+function getSharedHighlighter(
+  options: Parameters<typeof createHighlighter>[0],
+) {
+  if (!cachedHighlighterPromise) {
+    cachedHighlighterPromise = createHighlighter({
+      ...options,
+      engine: createJavaScriptRegexEngine({ forgiving: true }),
+    });
+  }
+  return cachedHighlighterPromise;
+}
+
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
   return getAllPostSlugs().map((slug) => ({ slug }));
 }
@@ -121,9 +135,6 @@ export async function generateMetadata({
   };
 }
 
-/**
- * Blog article reader route (/blog/[slug]).
- */
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -143,11 +154,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {
               theme: "github-dark-default",
               keepBackground: false,
-              getHighlighter: (options: Parameters<typeof createHighlighter>[0]) =>
-                createHighlighter({
-                  ...options,
-                  engine: createJavaScriptRegexEngine({ forgiving: true }),
-                }),
+              getHighlighter: getSharedHighlighter,
             },
           ],
         ],

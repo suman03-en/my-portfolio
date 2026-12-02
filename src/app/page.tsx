@@ -13,9 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-/**
- * Portfolio home page route (/).
- */
 export default function HomePage() {
   const latestPosts = getAllPosts().slice(0, 2);
 

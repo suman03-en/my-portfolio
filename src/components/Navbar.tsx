@@ -4,9 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
-/**
- * Minimalist sticky top navigation bar with brand mark, Home, and Blog links.
- */
 export function Navbar() {
   const pathname = usePathname() ?? "/";
 

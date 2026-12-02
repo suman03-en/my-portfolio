@@ -7,10 +7,6 @@ interface TableOfContentsProps {
   headings: BlogHeading[];
 }
 
-/**
- * Sticky desktop "On this page" Table of Contents anchored to article h2/h3
- * headings, highlighting whichever section is currently active in the viewport.
- */
 export function TableOfContents({ headings }: TableOfContentsProps) {
   const [activeSlug, setActiveSlug] = useState<string>(
     headings[0]?.slug ?? "",

@@ -3,10 +3,6 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 
-/**
- * Compact typography-first Hero section introducing Suman Phuyal,
- * his availability status, framed portrait, profile links, and single understated Resume link.
- */
 export function Hero() {
   return (
     <section
@@ -84,9 +80,7 @@ export function Hero() {
 
           <p className="font-mono text-xs text-zinc-500">
             Currently exploring:{" "}
-            <span className="text-zinc-300">
-              {PROFILE.currentlyExploring.label}
-            </span>
+            <span className="text-zinc-300">{PROFILE.currentlyExploring}</span>
           </p>
         </div>
 

@@ -8,10 +8,6 @@ interface SectionHeaderProps {
   action?: ReactNode;
 }
 
-/**
- * Shared section header with monospace index eyebrow, semantic h2 title,
- * optional description, and optional right-aligned action link.
- */
 export function SectionHeader({
   index,
   eyebrow,

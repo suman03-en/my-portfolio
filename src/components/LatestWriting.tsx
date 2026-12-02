@@ -7,10 +7,6 @@ interface LatestWritingProps {
   posts: BlogPostMeta[];
 }
 
-/**
- * Home page preview section surfacing the most recent engineering blog articles
- * with direct links to each post and the full /blog index.
- */
 export function LatestWriting({ posts }: LatestWritingProps) {
   if (posts.length === 0) {
     return null;
