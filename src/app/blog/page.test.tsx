@@ -5,7 +5,7 @@ import HomePage from "../page";
 import BlogPage, { metadata as blogMetadata } from "./page";
 
 describe("Blog route (/blog)", () => {
-  it("loads published MDX posts from disk, computes reading time, and renders them newest-first", () => {
+  it("loads all 6 published MDX posts from disk, computes reading time, and renders them newest-first", () => {
     render(<BlogPage />);
 
     expect(
@@ -16,16 +16,28 @@ describe("Blog route (/blog)", () => {
       .getAllByRole("link")
       .filter((link) => link.getAttribute("href")?.startsWith("/blog/"));
 
-    expect(postLinks).toHaveLength(2);
-    expect(postLinks[0]).toHaveAttribute(
-      "href",
+    expect(postLinks).toHaveLength(6);
+    expect(postLinks.map((link) => link.getAttribute("href"))).toEqual([
+      "/blog/why-postgresql-and-redis-are-the-most-popular-databases",
+      "/blog/sql-vs-nosql-databases-when-to-use-which",
+      "/blog/backend-development-practices-and-conventions",
+      "/blog/django-vs-fastapi-choosing-python-backend",
       "/blog/realtime-chat-django-channels-redis",
-    );
-    expect(postLinks[1]).toHaveAttribute(
-      "href",
       "/blog/http-parser-from-scratch-python",
-    );
+    ]);
 
+    expect(
+      screen.getByText(/Why PostgreSQL and Redis Remain the Most Popular Databases in Modern Backends/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/SQL vs NoSQL Databases: Data Modeling Trade-offs and When to Choose Each/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Backend Development Practices and Conventions That Keep Codebases Maintainable/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Django vs FastAPI: Choosing the Right Python Backend for the Job/i),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(/Real-Time Chat Architecture with Django Channels, WebSockets, and Redis/i),
     ).toBeInTheDocument();
@@ -33,11 +45,11 @@ describe("Blog route (/blog)", () => {
       screen.getByText(/Building an HTTP\/1\.1 Parser and Config Lexer from Scratch in Python/i),
     ).toBeInTheDocument();
 
-    expect(screen.getByText(/Jun 10, 2025/i)).toBeInTheDocument();
+    expect(screen.getByText(/Nov 18, 2026/i)).toBeInTheDocument();
     expect(screen.getByText(/Nov 18, 2024/i)).toBeInTheDocument();
 
     const readingTimes = screen.getAllByText(/\d+ min read/i);
-    expect(readingTimes.length).toBeGreaterThanOrEqual(2);
+    expect(readingTimes.length).toBeGreaterThanOrEqual(6);
   });
 
   it("filters visible posts interactively by tag and resets when All is selected", async () => {
@@ -48,47 +60,47 @@ describe("Blog route (/blog)", () => {
       name: /Filter posts by tag/i,
     });
     const allButton = within(filterGroup).getByRole("button", { name: "All" });
-    const djangoButton = within(filterGroup).getByRole("button", {
-      name: "Django",
+    const fastapiButton = within(filterGroup).getByRole("button", {
+      name: "FastAPI",
     });
-    const systemsButton = within(filterGroup).getByRole("button", {
-      name: "Systems",
+    const postgresButton = within(filterGroup).getByRole("button", {
+      name: "PostgreSQL",
     });
 
     expect(allButton).toHaveAttribute("aria-pressed", "true");
-    expect(djangoButton).toHaveAttribute("aria-pressed", "false");
+    expect(fastapiButton).toHaveAttribute("aria-pressed", "false");
 
-    await user.click(djangoButton);
-    expect(djangoButton).toHaveAttribute("aria-pressed", "true");
+    await user.click(fastapiButton);
+    expect(fastapiButton).toHaveAttribute("aria-pressed", "true");
     expect(allButton).toHaveAttribute("aria-pressed", "false");
     expect(
-      screen.getByText(/Real-Time Chat Architecture with Django Channels, WebSockets, and Redis/i),
+      screen.getByText(/Django vs FastAPI: Choosing the Right Python Backend for the Job/i),
     ).toBeInTheDocument();
     expect(
-      screen.queryByText(/Building an HTTP\/1\.1 Parser and Config Lexer from Scratch in Python/i),
+      screen.queryByText(/SQL vs NoSQL Databases/i),
     ).not.toBeInTheDocument();
 
-    await user.click(systemsButton);
-    expect(systemsButton).toHaveAttribute("aria-pressed", "true");
-    expect(djangoButton).toHaveAttribute("aria-pressed", "false");
+    await user.click(postgresButton);
+    expect(postgresButton).toHaveAttribute("aria-pressed", "true");
+    expect(fastapiButton).toHaveAttribute("aria-pressed", "false");
     expect(
-      screen.getByText(/Building an HTTP\/1\.1 Parser and Config Lexer from Scratch in Python/i),
+      screen.getByText(/Why PostgreSQL and Redis Remain the Most Popular Databases/i),
     ).toBeInTheDocument();
     expect(
-      screen.queryByText(/Real-Time Chat Architecture with Django Channels, WebSockets, and Redis/i),
+      screen.queryByText(/Django vs FastAPI/i),
     ).not.toBeInTheDocument();
 
     await user.click(allButton);
     expect(allButton).toHaveAttribute("aria-pressed", "true");
     expect(
-      screen.getByText(/Real-Time Chat Architecture with Django Channels, WebSockets, and Redis/i),
+      screen.getByText(/Why PostgreSQL and Redis Remain the Most Popular Databases/i),
     ).toBeInTheDocument();
     expect(
       screen.getByText(/Building an HTTP\/1\.1 Parser and Config Lexer from Scratch in Python/i),
     ).toBeInTheDocument();
   });
 
-  it("renders a Latest Writing preview on / linking to recent posts and /blog", () => {
+  it("renders a Latest Writing preview on / linking to the 2 newest posts and /blog", () => {
     render(<HomePage />);
 
     const heading = screen.getByRole("heading", {
@@ -112,11 +124,11 @@ describe("Blog route (/blog)", () => {
     expect(postLinks).toHaveLength(2);
     expect(postLinks[0]).toHaveAttribute(
       "href",
-      "/blog/realtime-chat-django-channels-redis",
+      "/blog/why-postgresql-and-redis-are-the-most-popular-databases",
     );
     expect(postLinks[1]).toHaveAttribute(
       "href",
-      "/blog/http-parser-from-scratch-python",
+      "/blog/sql-vs-nosql-databases-when-to-use-which",
     );
   });
 

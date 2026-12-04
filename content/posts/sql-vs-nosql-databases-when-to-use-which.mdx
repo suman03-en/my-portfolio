@@ -1,0 +1,71 @@
+---
+title: "SQL vs NoSQL Databases: Data Modeling Trade-offs and When to Choose Each"
+publishedAt: "2026-10-05"
+summary: "Understanding how relational SQL and non-relational NoSQL databases differ in schema design, consistency, scaling, and query patterns."
+tags:
+  - Databases
+  - SQL
+  - NoSQL
+  - Backend
+published: true
+---
+
+Choosing between SQL and NoSQL is one of the earliest architectural decisions in any backend project, and also one of the easiest to get wrong if driven by hype instead of access patterns. Both paradigms solve different problems well.
+
+## How SQL Databases Model Data
+
+Relational databases organize data into normalized tables linked by primary and foreign keys. The database engine enforces types, uniqueness, and referential integrity at write time, while **ACID transactions** guarantee that multi-table mutations either succeed completely or roll back cleanly.
+
+```sql
+CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE orders (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
+    total_cents INTEGER NOT NULL CHECK (total_cents >= 0),
+    status TEXT NOT NULL
+);
+
+SELECT u.email, COUNT(o.id) AS order_count
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+GROUP BY u.id, u.email;
+```
+
+Because joins and ad-hoc aggregations happen inside the database engine, SQL excels when your data is interconnected and new reporting or filtering requirements emerge after launch.
+
+## How NoSQL Databases Model Data
+
+NoSQL covers several distinct families — **key-value stores** (Redis, DynamoDB), **document stores** (MongoDB), **wide-column stores** (Cassandra), and **graph databases** (Neo4j). Most trade cross-entity joins and strict global schemas for predictable single-record latency, flexible document shapes, or horizontal partitioning across shards.
+
+```json
+{
+  "user_id": "usr_42",
+  "preferences": {
+    "theme": "dark",
+    "digest_frequency": "weekly"
+  },
+  "recent_events": [
+    { "type": "login", "at": "2026-10-04T09:15:00Z" },
+    { "type": "export_csv", "at": "2026-10-04T09:18:10Z" }
+  ]
+}
+```
+
+### Design Around Access Patterns First
+
+In a document or key-value store, you model records around how the application reads them rather than normalizing entities into separate tables. That works wonderfully for nested session state, catalogs with varying attributes, or high-volume event logs — until you need frequent cross-document joins or global consistency across many entities.
+
+## Comparing Core Trade-offs
+
+- **Schema & Integrity**: SQL enforces constraints centrally in the database; NoSQL pushes structural validation largely into application code.
+- **Consistency**: SQL defaults to strong ACID consistency; many distributed NoSQL systems offer tunable or eventual consistency for higher write availability across regions.
+- **Scaling**: SQL scales vertically very far and handles read replicas well, while sharding relational joins is complex. Key-value and wide-column NoSQL engines shard horizontally by partition key out of the box.
+
+## Why Most Production Stacks Use Both
+
+Modern architectures rarely treat SQL and NoSQL as mutually exclusive. A typical backend keeps users, billing, permissions, and transactional records in a relational SQL database like PostgreSQL, while pairing it with a NoSQL key-value store like Redis for hot caching, rate limiting, and transient messaging state.

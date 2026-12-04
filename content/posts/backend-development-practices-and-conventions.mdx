@@ -1,0 +1,87 @@
+---
+title: "Backend Development Practices and Conventions That Keep Codebases Maintainable"
+publishedAt: "2026-08-22"
+summary: "Essential engineering conventions for backend services: thin transport handlers, explicit validation, atomic database writes, predictable error contracts, and boundary testing."
+tags:
+  - Backend
+  - Engineering
+  - Python
+published: true
+---
+
+Small prototypes work fine when everything lives inside a single view function. As soon as requirements evolve, multiple engineers touch the repo, or traffic grows, undisciplined shortcuts turn simple edits into risky regressions. A handful of consistent backend conventions prevents most of that friction early.
+
+## Keep Transport Handlers Thin
+
+HTTP views and WebSocket consumers should translate between the network and your domain logic — parsing inputs, checking auth, calling a domain function, and mapping results to status codes. When business rules live inside framework views, reusing or testing them outside HTTP requests becomes painful.
+
+```python
+from dataclasses import dataclass
+from django.db import transaction
+
+
+class InsufficientBalanceError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class TransferResult:
+    from_account_id: int
+    to_account_id: int
+    amount_cents: int
+
+
+@transaction.atomic
+def transfer_funds(
+    from_account_id: int,
+    to_account_id: int,
+    amount_cents: int,
+) -> TransferResult:
+    if amount_cents <= 0:
+        raise ValueError("Transfer amount must be positive.")
+
+    sender = Account.objects.select_for_update().get(id=from_account_id)
+    recipient = Account.objects.select_for_update().get(id=to_account_id)
+
+    if sender.balance_cents < amount_cents:
+        raise InsufficientBalanceError("Insufficient funds for transfer.")
+
+    sender.balance_cents -= amount_cents
+    recipient.balance_cents += amount_cents
+    sender.save(update_fields=["balance_cents"])
+    recipient.save(update_fields=["balance_cents"])
+
+    return TransferResult(from_account_id, to_account_id, amount_cents)
+```
+
+Wrapping multi-row updates in `@transaction.atomic` with `select_for_update()` ensures concurrent requests never leave money half-debited or race past balance checks.
+
+## Standardize Error Contracts and Logging
+
+Clients should never have to guess whether an error response uses `"error"`, `"detail"`, or `"message"`. Define one predictable error envelope across every endpoint and attach a request ID to structured logs so failures trace cleanly across services.
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid query parameter",
+    "request_id": "req_9f28a4c1"
+  }
+}
+```
+
+### Configuration and Secrets Hygiene
+
+- **Fail fast on boot**: validate required environment variables (`DATABASE_URL`, `REDIS_URL`, `SECRET_KEY`) at startup rather than crashing on the first user request.
+- **Never commit secrets**: keep credentials in environment variables and commit an `.env.example` documenting expected keys.
+- **Pin dependencies**: commit lockfiles (`package-lock.json`, `uv.lock`, or pinned `requirements.txt`) so CI, staging, and production run identical builds.
+
+## Database and API Conventions
+
+1. **Make migrations backward-compatible**: expand schemas before removing columns so rolling deployments never query missing fields.
+2. **Design idempotent writes**: support idempotency keys on payment, webhook, or retry-prone endpoints so network retries do not duplicate work.
+3. **Prevent N+1 queries by default**: eager-load relations (`select_related` / `prefetch_related` or explicit SQL joins) and paginate every unbounded list endpoint.
+
+## Test Behavior at Real Seams
+
+Unit tests that mock every internal collaborator often break during harmless refactors while missing real SQL or serialization bugs. Prefer integration tests that exercise public API routes, domain functions, and real database constraints directly so tests fail only when observable behavior actually regresses.

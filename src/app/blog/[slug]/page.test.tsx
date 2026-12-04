@@ -8,11 +8,15 @@ describe("Blog article route (/blog/[slug])", () => {
     const staticParams = await generateStaticParams();
     expect(staticParams).toEqual(
       expect.arrayContaining([
+        { slug: "why-postgresql-and-redis-are-the-most-popular-databases" },
+        { slug: "sql-vs-nosql-databases-when-to-use-which" },
+        { slug: "backend-development-practices-and-conventions" },
+        { slug: "django-vs-fastapi-choosing-python-backend" },
         { slug: "http-parser-from-scratch-python" },
         { slug: "realtime-chat-django-channels-redis" },
       ]),
     );
-    expect(staticParams).toHaveLength(2);
+    expect(staticParams).toHaveLength(6);
 
     const ui = await BlogPostPage({
       params: Promise.resolve({ slug: "http-parser-from-scratch-python" }),
@@ -144,6 +148,36 @@ describe("Blog article route (/blog/[slug])", () => {
     expect(mobileKeyTakeaways).toHaveAttribute("href", "#key-takeaways");
     await userEvent.click(mobileKeyTakeaways);
     expect(mobileKeyTakeaways).toHaveAttribute("aria-current", "location");
+  });
+
+  it("compiles all newly published technical articles cleanly with matching TOC anchors", async () => {
+    const newSlugs = [
+      "django-vs-fastapi-choosing-python-backend",
+      "backend-development-practices-and-conventions",
+      "sql-vs-nosql-databases-when-to-use-which",
+      "why-postgresql-and-redis-are-the-most-popular-databases",
+    ];
+
+    for (const slug of newSlugs) {
+      const ui = await BlogPostPage({
+        params: Promise.resolve({ slug }),
+      });
+      const { unmount } = render(ui);
+
+      const tocNav = screen.getByRole("navigation", {
+        name: /Table of contents/i,
+      });
+      const tocLinks = within(tocNav).getAllByRole("link");
+      expect(tocLinks.length).toBeGreaterThanOrEqual(3);
+
+      for (const link of tocLinks) {
+        const targetId = link.getAttribute("href")?.slice(1);
+        expect(targetId).toBeTruthy();
+        expect(document.getElementById(targetId!)).not.toBeNull();
+      }
+
+      unmount();
+    }
   });
 
   it("copies the code block text to clipboard and shows accessible copied feedback", async () => {
