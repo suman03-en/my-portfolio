@@ -16,7 +16,7 @@ export function SectionHeader({
   action,
 }: SectionHeaderProps) {
   return (
-    <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col items-center gap-4 text-center sm:mb-10 sm:flex-row sm:items-end sm:justify-between sm:text-left">
       <div className="space-y-2">
         <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">
           {index} / {eyebrow}
@@ -25,7 +25,7 @@ export function SectionHeader({
           {title}
         </h2>
         {description ? (
-          <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mx-0">
             {description}
           </p>
         ) : null}

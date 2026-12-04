@@ -23,7 +23,7 @@ export function BackgroundSection() {
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <div id="achievements" className="space-y-3">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+              <h3 className="text-center font-mono text-xs uppercase tracking-widest text-zinc-400 sm:text-left">
                 Honors &amp; Achievements
               </h3>
               <ul className="space-y-2.5">
@@ -57,7 +57,7 @@ export function BackgroundSection() {
             </div>
 
             <div id="education" className="space-y-3">
-              <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+              <h3 className="text-center font-mono text-xs uppercase tracking-widest text-zinc-400 sm:text-left">
                 Education
               </h3>
               <ul className="space-y-2.5">
@@ -105,7 +105,7 @@ export function BackgroundSection() {
           </div>
 
           <div id="skills" className="space-y-3 lg:col-span-5">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+            <h3 className="text-center font-mono text-xs uppercase tracking-widest text-zinc-400 sm:text-left">
               Technical Skills
             </h3>
             <ul className="space-y-2.5">

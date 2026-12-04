@@ -22,7 +22,7 @@ export function ContactSection() {
     >
       <Reveal>
         <div className="space-y-8">
-        <div className="space-y-3">
+        <div className="space-y-3 text-center sm:text-left">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             Contact
           </p>
@@ -32,7 +32,7 @@ export function ContactSection() {
           >
             Get in touch
           </h2>
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-zinc-400 sm:mx-0 sm:text-base">
             Available for backend engineering roles, internships, and technical
             collaborations. Reach out directly via email, phone, or social
             profiles.

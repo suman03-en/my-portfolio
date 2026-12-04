@@ -13,7 +13,7 @@ vi.mock("next/navigation", async () => {
 });
 
 describe("Home route (/)", () => {
-  it("renders Suman Phuyal's hero heading, positioning, availability status, portrait, and single understated resume link", () => {
+  it("renders Suman Phuyal's hero heading, positioning, location, portrait, and single understated resume link without availability badge", () => {
     render(<HomePage />);
 
     const hero = document.getElementById("hero");
@@ -27,7 +27,9 @@ describe("Home route (/)", () => {
     expect(
       heroQueries.getByText(/I engineer systems from the socket up\./i),
     ).toBeInTheDocument();
-    expect(heroQueries.getByText(/Open to opportunities/i)).toBeInTheDocument();
+    expect(
+      heroQueries.queryByText(/Open to opportunities/i),
+    ).not.toBeInTheDocument();
     expect(heroQueries.getByText(/Kathmandu, Nepal/i)).toBeInTheDocument();
     expect(heroQueries.getByText(/AI × Backend Systems/i)).toBeInTheDocument();
 

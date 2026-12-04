@@ -10,7 +10,6 @@ export interface Profile {
   tagline: string;
   summary: string;
   currentlyExploring: string;
-  availability: string;
   location: string;
   portraitSrc: string;
   portraitAlt: string;
@@ -83,7 +82,6 @@ export const PROFILE: Profile = {
   summary:
     "Electronics, Communication & Information Engineering student at IOE Thapathali Campus — building from raw sockets and HTTP parsers to production Django APIs and real-time systems.",
   currentlyExploring: "AI × Backend Systems",
-  availability: "Open to opportunities",
   location: "Kathmandu, Nepal",
   portraitSrc: "/suman_phuyal_photo-transparent.png",
   portraitAlt: "Portrait of Suman Phuyal",

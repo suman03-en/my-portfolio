@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, FileText, MapPin } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 
@@ -7,18 +7,13 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="mx-auto max-w-4xl px-6 pt-14 pb-16 sm:pt-20 sm:pb-20"
+      className="mx-auto max-w-4xl px-6 pt-12 pb-14 sm:pt-20 sm:pb-20"
     >
-      <Reveal className="flex flex-col-reverse items-start justify-between gap-8 sm:flex-row sm:items-center">
+      <Reveal className="flex flex-col-reverse items-center justify-between gap-8 text-center sm:flex-row sm:items-center sm:text-left">
         <div className="min-w-0 flex-1 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111113] px-3 py-1 text-xs text-zinc-300">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-emerald-400"
-            />
-            <span>
-              {PROFILE.availability} · {PROFILE.location}
-            </span>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#111113] px-3 py-1 font-mono text-xs text-zinc-400">
+            <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-zinc-400" />
+            <span>{PROFILE.location}</span>
           </div>
 
           <div className="space-y-1.5">
@@ -37,11 +32,11 @@ export function Hero() {
             {PROFILE.tagline}
           </p>
 
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-zinc-400 sm:mx-0 sm:text-base">
             {PROFILE.summary}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 sm:justify-start">
             <a
               href={PROFILE.githubUrl}
               target="_blank"
@@ -84,7 +79,7 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="shrink-0 self-start sm:self-auto">
+        <div className="shrink-0 self-center sm:self-auto">
           <div className="relative h-60 w-48 overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#18181c] to-[#111113] sm:h-72 sm:w-56 md:h-80 md:w-64">
             <Image
               src={PROFILE.portraitSrc}

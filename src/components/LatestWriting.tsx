@@ -19,7 +19,7 @@ export function LatestWriting({ posts }: LatestWritingProps) {
       className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
       <Reveal>
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
         <div className="space-y-1.5">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             Technical Notes

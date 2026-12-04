@@ -33,11 +33,11 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="Filter posts by tag"
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-2 sm:justify-start"
         >
           {tags.map((tag) => {
             const isSelected = selectedTag === tag;
