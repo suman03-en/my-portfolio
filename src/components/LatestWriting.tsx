@@ -16,7 +16,7 @@ export function LatestWriting({ posts }: LatestWritingProps) {
     <section
       id="writing"
       aria-labelledby="writing-heading"
-      className="mx-auto max-w-4xl border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
+      className="mx-auto max-w-4xl scroll-mt-24 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
     >
       <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-b border-white/[0.06] pb-4 text-left md:flex md:flex-col md:items-start md:gap-3 md:border-b-0 md:pb-0">

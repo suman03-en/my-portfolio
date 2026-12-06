@@ -7,7 +7,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
+      className="mx-auto max-w-4xl scroll-mt-24 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
     >
       <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
         <SectionHeader

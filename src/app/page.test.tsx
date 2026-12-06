@@ -1,4 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Navbar } from "@/components/Navbar";
 import HomePage from "./page";
@@ -102,5 +103,27 @@ describe("Home route (/)", () => {
     const allResumeLinks = screen.getAllByRole("link", { name: /Resume/i });
     expect(allResumeLinks).toHaveLength(1);
     expect(allResumeLinks[0]).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");
+  });
+
+  it("scrolls back to top when clicking Home while already on /", async () => {
+    const user = userEvent.setup();
+    const scrollToSpy = vi
+      .spyOn(window, "scrollTo")
+      .mockImplementation(() => {});
+
+    render(
+      <>
+        <Navbar />
+        <HomePage />
+      </>,
+    );
+
+    const nav = screen.getByRole("navigation", { name: /Primary/i });
+    await user.click(within(nav).getByRole("link", { name: "Home" }));
+
+    expect(scrollToSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ top: 0 }),
+    );
+    scrollToSpy.mockRestore();
   });
 });

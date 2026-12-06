@@ -13,7 +13,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
   background-color: var(--surface-bg);
   color: #f4f4f5;
 }

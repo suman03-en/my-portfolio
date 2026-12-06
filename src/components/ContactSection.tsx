@@ -19,7 +19,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-4xl border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
+      className="mx-auto max-w-4xl scroll-mt-24 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
     >
       <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
         <div className="space-y-2 border-b border-white/[0.06] pb-4 text-left md:space-y-3 md:border-b-0 md:pb-0">
