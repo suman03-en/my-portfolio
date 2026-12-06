@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
@@ -18,38 +18,30 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-14 sm:py-16"
+      aria-labelledby="contact-heading"
+      className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-12 sm:py-16"
     >
-      <Reveal className="scroll-reveal">
-        <div className="space-y-8 rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#111113] to-[#09090b] p-6 sm:p-8">
-        <div className="space-y-3 text-center sm:text-left">
-          <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
-            Contact
-          </p>
+      <Reveal className="grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+        <div className="space-y-3 text-center md:text-left">
           <h2
             id="contact-heading"
-            className="text-2xl font-semibold tracking-tight text-zinc-50 sm:text-3xl"
+            className="font-mono text-xs font-medium uppercase tracking-widest text-zinc-400"
           >
             Get in touch
           </h2>
-          <p className="mx-auto max-w-xl text-sm leading-relaxed text-zinc-400 sm:mx-0 sm:text-base">
-            Available for backend engineering roles, internships, and technical
-            collaborations. Reach out directly via email, phone, or social
-            profiles.
+          <p className="mx-auto max-w-xs text-xs leading-relaxed text-zinc-500 md:mx-0">
+            Backend engineering, systems architecture, and collaborations.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111113] p-4 sm:col-span-2">
-            <div className="min-w-0 space-y-1">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
-                Email
-              </p>
+        <div className="divide-y divide-white/[0.08]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-mono text-xs text-zinc-500">Email</p>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-zinc-100 transition-colors hover:text-emerald-300"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-zinc-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-emerald-300 hover:decoration-emerald-400/50"
               >
-                <Mail aria-hidden="true" className="h-4 w-4 text-zinc-400" />
                 <span className="truncate">{PROFILE.email}</span>
               </a>
             </div>
@@ -60,7 +52,7 @@ export function ContactSection() {
                 onClick={handleCopyEmail}
                 data-copied={copyState === "copied" ? "" : undefined}
                 data-failed={copyState === "error" ? "" : undefined}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.12] bg-[#09090b] px-4 py-2 text-xs font-medium text-zinc-100 transition-colors hover:border-white/25 hover:text-white data-[copied]:border-emerald-500/40 data-[copied]:text-emerald-300 data-[failed]:border-rose-500/40 data-[failed]:text-rose-300"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/[0.1] px-3.5 py-2 font-mono text-xs text-zinc-200 transition-colors hover:border-white/25 hover:text-white data-[copied]:border-emerald-500/40 data-[copied]:text-emerald-300 data-[failed]:border-rose-500/40 data-[failed]:text-rose-300"
               >
                 {copyState === "copied" ? (
                   <>
@@ -82,9 +74,7 @@ export function ContactSection() {
                 role="status"
                 aria-live="polite"
                 className={
-                  copyState === "error"
-                    ? "text-xs text-rose-300"
-                    : "sr-only"
+                  copyState === "error" ? "text-xs text-rose-300" : "sr-only"
                 }
               >
                 {statusMessage}
@@ -92,36 +82,28 @@ export function ContactSection() {
             </div>
           </div>
 
-          <a
-            href={`tel:${PROFILE.phone}`}
-            className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111113] p-4 transition-colors hover:border-white/20"
-          >
-            <div className="min-w-0 space-y-1">
-              <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
-                Phone
-              </p>
-              <p className="flex items-center gap-2 text-sm font-medium text-zinc-100">
-                <Phone aria-hidden="true" className="h-4 w-4 text-zinc-400" />
-                <span>{PROFILE.phone}</span>
-              </p>
-            </div>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-zinc-500"
-            />
-          </a>
+          <div className="grid gap-3 pt-4 sm:grid-cols-3">
+            <a
+              href={`tel:${PROFILE.phone}`}
+              className="group inline-flex min-h-11 items-center justify-between gap-2 text-sm text-zinc-300 transition-colors hover:text-white sm:justify-start"
+            >
+              <span>{PROFILE.phone}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
 
-          <div className="grid grid-cols-2 gap-3">
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111113] p-4 text-sm font-medium text-zinc-100 transition-colors hover:border-white/20 hover:text-white"
+              className="group inline-flex min-h-11 items-center justify-between gap-2 text-sm text-zinc-300 transition-colors hover:text-white sm:justify-start"
             >
               <span>LinkedIn</span>
               <ArrowUpRight
                 aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-zinc-400"
+                className="h-3.5 w-3.5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
 
@@ -129,16 +111,15 @@ export function ContactSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111113] p-4 text-sm font-medium text-zinc-100 transition-colors hover:border-white/20 hover:text-white"
+              className="group inline-flex min-h-11 items-center justify-between gap-2 text-sm text-zinc-300 transition-colors hover:text-white sm:justify-start"
             >
               <span>GitHub</span>
               <ArrowUpRight
                 aria-hidden="true"
-                className="h-4 w-4 shrink-0 text-zinc-400"
+                className="h-3.5 w-3.5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
           </div>
-        </div>
         </div>
       </Reveal>
     </section>

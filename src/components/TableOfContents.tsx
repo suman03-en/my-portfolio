@@ -165,7 +165,7 @@ export function MobileTableOfContents({ headings }: TableOfContentsProps) {
   }
 
   return (
-    <details className="group mt-6 rounded-xl border border-white/[0.08] bg-[#111113] lg:hidden">
+    <details className="disclosure group mt-6 rounded-lg border border-white/[0.08] lg:hidden">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-zinc-300 [&::-webkit-details-marker]:hidden">
         <span>On this page</span>
         <ChevronDown

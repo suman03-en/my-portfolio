@@ -196,14 +196,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.summary}
             </p>
 
-            <ul className="flex flex-wrap gap-2 pt-1">
+            <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-1 font-mono text-xs text-zinc-400">
               {post.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="rounded-md border border-white/[0.08] bg-[#111113] px-2.5 py-0.5 font-mono text-xs text-zinc-300"
-                >
-                  {tag}
-                </li>
+                <li key={tag}>{tag}</li>
               ))}
             </ul>
           </header>

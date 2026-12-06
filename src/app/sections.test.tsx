@@ -1,4 +1,5 @@
 import { render, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import HomePage from "./page";
 
@@ -52,11 +53,25 @@ describe("Home route portfolio sections (/)", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders Featured Projects (#projects) with backend architecture bullets, verified Teacher2Discord live link, and no fabricated repo URLs", () => {
+  it("renders Featured Projects (#projects) with collapsed Architecture notes disclosures, verified Teacher2Discord live link, and no fabricated repo URLs", async () => {
+    const user = userEvent.setup();
     render(<HomePage />);
 
     const projectsSection = document.getElementById("projects");
     expect(projectsSection).toBeInTheDocument();
+
+    const disclosures = projectsSection!.querySelectorAll("details");
+    expect(disclosures).toHaveLength(4);
+    for (const disclosure of disclosures) {
+      expect(disclosure).not.toHaveAttribute("open");
+    }
+
+    const firstSummary = disclosures[0].querySelector("summary")!;
+    await user.click(firstSummary);
+    expect(disclosures[0]).toHaveAttribute("open");
+    expect(
+      within(disclosures[0]).getByText(/Webhook dispatch pipeline/i),
+    ).toBeInTheDocument();
     expect(
       within(projectsSection!).getByRole("heading", {
         level: 2,
