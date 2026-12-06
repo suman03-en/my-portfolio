@@ -88,7 +88,7 @@ export const PROFILE: Profile = {
   resumeHref: "/CV_Suman_Phuyal_V3.pdf",
   email: "sfuyal59@gmail.com",
   phone: "+977-9861840424",
-  linkedinUrl: "https://linkedin.com/in/suman-phuyal",
+  linkedinUrl: "https://www.linkedin.com/in/suman-phuyal-85595a209/",
   githubUrl: "https://github.com/suman03-en",
 };
 

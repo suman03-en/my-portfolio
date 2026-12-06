@@ -39,7 +39,7 @@ describe("Contact section on Home route (/)", () => {
     });
     expect(linkedinLink).toHaveAttribute(
       "href",
-      "https://linkedin.com/in/suman-phuyal",
+      "https://www.linkedin.com/in/suman-phuyal-85595a209/",
     );
 
     const githubLink = sectionScope.getByRole("link", {
@@ -123,7 +123,7 @@ describe("Contact section on Home route (/)", () => {
     ).toHaveAttribute("href", "https://github.com/suman03-en");
     expect(
       within(footerNav).getByRole("link", { name: "LinkedIn" }),
-    ).toHaveAttribute("href", "https://linkedin.com/in/suman-phuyal");
+    ).toHaveAttribute("href", "https://www.linkedin.com/in/suman-phuyal-85595a209/");
     expect(
       within(footerNav).queryByRole("link", { name: /Resume/i }),
     ).not.toBeInTheDocument();

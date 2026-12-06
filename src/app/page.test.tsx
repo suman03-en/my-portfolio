@@ -57,7 +57,7 @@ describe("Home route (/)", () => {
     const linkedinLink = heroQueries.getByRole("link", { name: /LinkedIn/i });
     expect(linkedinLink).toHaveAttribute(
       "href",
-      "https://linkedin.com/in/suman-phuyal",
+      "https://www.linkedin.com/in/suman-phuyal-85595a209/",
     );
   });
 
