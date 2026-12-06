@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { PROFILE } from "@/data/portfolio";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
@@ -46,7 +46,15 @@ export function ContactSection() {
               </a>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-zinc-100 px-4 py-2 font-mono text-xs font-medium text-zinc-950 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+              >
+                <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Contact me</span>
+              </a>
+
               <button
                 type="button"
                 onClick={handleCopyEmail}

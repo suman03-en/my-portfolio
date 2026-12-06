@@ -78,16 +78,26 @@ export function Hero() {
         </div>
 
         <div className="shrink-0 self-center sm:self-auto">
-          <div className="relative h-56 w-44 overflow-hidden rounded-2xl border border-white/[0.1] bg-zinc-900/60 sm:h-72 sm:w-56">
-            <Image
-              src={PROFILE.portraitSrc}
-              alt={PROFILE.portraitAlt}
-              width={224}
-              height={288}
-              priority
-              fetchPriority="high"
-              className="h-full w-full object-cover object-top"
+          <div className="relative rounded-2xl border border-white/[0.12] bg-zinc-950/80 p-2.5 shadow-2xl shadow-black/50 ring-1 ring-white/[0.04]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-1.5 -top-1.5 h-5 w-5 rounded-tl-xl border-l-2 border-t-2 border-emerald-400/50"
             />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1.5 -right-1.5 h-5 w-5 rounded-br-xl border-b-2 border-r-2 border-white/25"
+            />
+            <div className="relative h-56 w-44 overflow-hidden rounded-xl border border-white/[0.14] bg-gradient-to-b from-zinc-900 to-[#09090b] sm:h-72 sm:w-56">
+              <Image
+                src={PROFILE.portraitSrc}
+                alt={PROFILE.portraitAlt}
+                width={224}
+                height={288}
+                priority
+                fetchPriority="high"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </Reveal>

@@ -19,6 +19,11 @@ describe("Contact section on Home route (/)", () => {
 
     const sectionScope = within(contactSection!);
 
+    const contactMeLink = sectionScope.getByRole("link", {
+      name: /Contact me/i,
+    });
+    expect(contactMeLink).toHaveAttribute("href", "mailto:sfuyal59@gmail.com");
+
     const emailLink = sectionScope.getByRole("link", {
       name: /sfuyal59@gmail\.com/i,
     });
