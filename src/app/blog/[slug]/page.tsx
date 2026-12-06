@@ -166,8 +166,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   });
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-14 sm:py-20">
-      <div className="mb-8">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-20">
+      <div className="mb-6 sm:mb-8">
         <Link
           href="/blog"
           className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"

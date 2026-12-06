@@ -7,9 +7,9 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-12 sm:py-16"
+      className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
     >
-      <Reveal className="grid gap-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+      <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
         <SectionHeader
           title="Projects"
           description="Backend systems, real-time messaging, and protocol internals."
@@ -26,11 +26,14 @@ export function ProjectsSection() {
           }
         />
 
-        <ul className="divide-y divide-white/[0.08]">
+        <ul className="space-y-3 md:space-y-0 md:divide-y md:divide-white/[0.08]">
           {PROJECTS.map((project) => (
-            <li key={project.slug} className="py-5 first:pt-0 last:pb-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <li
+              key={project.slug}
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-5 md:first:pt-0 md:last:pb-0"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5 sm:items-baseline">
+                <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5">
                   <h3 className="text-base font-medium tracking-tight text-zinc-100">
                     {project.title}
                   </h3>
@@ -39,12 +42,12 @@ export function ProjectsSection() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
                   <span
-                    className={`inline-flex items-center gap-1.5 font-mono text-xs ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] sm:rounded-none sm:border-0 sm:p-0 sm:text-xs ${
                       project.status.tone === "archive"
-                        ? "text-zinc-500"
-                        : "text-emerald-400"
+                        ? "border-white/[0.08] text-zinc-500"
+                        : "border-emerald-500/25 bg-emerald-500/5 text-emerald-400 sm:bg-transparent"
                     }`}
                   >
                     {project.status.tone !== "archive" ? (
@@ -71,16 +74,16 @@ export function ProjectsSection() {
                 </div>
               </div>
 
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:mt-1.5">
                 {project.description}
               </p>
 
-              <p className="mt-2 font-mono text-xs text-zinc-500">
+              <p className="mt-2.5 font-mono text-xs leading-relaxed text-zinc-500">
                 {project.tags.join(" · ")}
               </p>
 
-              <details className="disclosure group mt-2">
-                <summary className="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-200 [&::-webkit-details-marker]:hidden">
+              <details className="disclosure group mt-2.5 border-t border-white/[0.06] pt-2 md:mt-2 md:border-t-0 md:pt-0">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-200 [&::-webkit-details-marker]:hidden">
                   <ChevronRight
                     aria-hidden="true"
                     className="h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 group-open:rotate-90"

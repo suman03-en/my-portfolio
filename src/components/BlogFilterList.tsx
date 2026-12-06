@@ -32,12 +32,12 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
   }, [posts, selectedTag]);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col items-center gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+    <div className="space-y-5 sm:space-y-6">
+      <div className="flex flex-col gap-2.5 border-b border-white/[0.08] pb-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-4">
         <div
           role="group"
           aria-label="Filter posts by tag"
-          className="flex flex-wrap items-center justify-center gap-1 sm:justify-start"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {tags.map((tag) => {
             const isSelected = selectedTag === tag;
@@ -47,10 +47,10 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedTag(tag)}
-                className={`inline-flex min-h-11 items-center rounded-md px-3 py-1.5 font-mono text-xs transition-colors ${
+                className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors sm:rounded-md sm:border-transparent sm:px-3 ${
                   isSelected
-                    ? "bg-white/[0.08] font-medium text-emerald-300"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                    ? "border-emerald-500/35 bg-white/[0.08] font-medium text-emerald-300"
+                    : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100 sm:bg-transparent"
                 }`}
               >
                 {tag}
@@ -70,9 +70,12 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
           No published articles found for tag &ldquo;{selectedTag}&rdquo;.
         </p>
       ) : (
-        <ul className="divide-y divide-white/[0.08]">
+        <ul className="space-y-3 sm:space-y-0 sm:divide-y sm:divide-white/[0.08]">
           {filteredPosts.map((post) => (
-            <li key={post.slug} className="py-6 first:pt-2">
+            <li
+              key={post.slug}
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-6 sm:first:pt-2"
+            >
               <article className="grid gap-2 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
                 <div className="flex items-center gap-2 font-mono text-xs text-zinc-500 sm:flex-col sm:items-start sm:gap-0.5">
                   <time dateTime={post.publishedAt}>

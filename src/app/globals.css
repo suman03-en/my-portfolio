@@ -13,6 +13,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(5rem + env(safe-area-inset-top, 0px));
   background-color: var(--surface-bg);
   color: #f4f4f5;
 }
@@ -27,7 +28,31 @@ body {
   background-color: var(--surface-bg);
   color: #f4f4f5;
   font-family: var(--font-sans);
+  overflow-wrap: break-word;
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Accessible focus rings */

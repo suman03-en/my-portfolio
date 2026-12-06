@@ -8,7 +8,7 @@ export function Navbar() {
   const pathname = usePathname() ?? "/";
 
   return (
-    <header className="sticky top-3 z-50 mx-auto max-w-4xl px-4 sm:px-6">
+    <header className="sticky top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto max-w-4xl px-4 sm:px-6">
       <nav
         aria-label="Primary"
         className="rounded-full border border-white/[0.1] bg-[#0d0d10]/85 px-2.5 py-1.5 shadow-lg shadow-black/40 backdrop-blur-md"

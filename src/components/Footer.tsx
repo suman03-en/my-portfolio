@@ -3,8 +3,8 @@ import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] py-10">
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 px-6 text-center text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+    <footer className="border-t border-white/[0.08] py-8 sm:py-10">
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:text-left">
         <p>&copy; 2026 {PROFILE.name} — Crafted with creativity and code.</p>
 
         <nav

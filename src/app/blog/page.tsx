@@ -19,15 +19,15 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
-      <div className="mb-10 space-y-3 text-center sm:text-left">
+    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-24">
+      <div className="mb-8 space-y-2.5 text-left sm:mb-10 sm:space-y-3">
         <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
           Engineering Notes
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
           Writing
         </h1>
-        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mx-0 sm:text-base">
+        <p className="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
           Deep dives into low-level networking, backend architecture, and lessons
           from building systems from scratch.
         </p>
