@@ -10,8 +10,8 @@ export function ContactSection() {
 
   async function handleCopyEmail() {
     await copy(PROFILE.email, {
-      successMessage: `Copied ${PROFILE.email} to clipboard.`,
-      errorMessage: `Copy failed. Use the email link for ${PROFILE.email}.`,
+      successMessage: "Email address copied to clipboard.",
+      errorMessage: "Copy failed. Please use the Contact me button.",
     });
   }
 
@@ -35,15 +35,12 @@ export function ContactSection() {
         </div>
 
         <div className="divide-y divide-white/[0.08]">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
-            <div className="min-w-0 space-y-0.5">
-              <p className="font-mono text-xs text-zinc-500">Email</p>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex min-h-11 items-center text-sm font-medium text-zinc-100 underline decoration-white/20 underline-offset-4 transition-colors hover:text-emerald-300 hover:decoration-emerald-400/50"
-              >
-                <span className="truncate">{PROFILE.email}</span>
-              </a>
+          <div className="flex flex-wrap items-center justify-center gap-3 pb-5 md:justify-between">
+            <div className="min-w-0 space-y-0.5 text-center md:text-left">
+              <p className="font-mono text-xs text-zinc-500">Direct</p>
+              <p className="text-sm font-medium text-zinc-200">
+                Open your email client or copy address
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
@@ -90,17 +87,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="grid gap-3 pt-4 sm:grid-cols-3">
-            <a
-              href={`tel:${PROFILE.phone}`}
-              className="group inline-flex min-h-11 items-center justify-between gap-2 text-sm text-zinc-300 transition-colors hover:text-white sm:justify-start"
-            >
-              <span>{PROFILE.phone}</span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
+          <div className="grid gap-3 pt-4 sm:grid-cols-2">
 
             <a
               href={PROFILE.linkedinUrl}

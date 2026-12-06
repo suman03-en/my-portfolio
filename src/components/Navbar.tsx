@@ -16,15 +16,12 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full pl-1.5 pr-3 text-zinc-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+            className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1 text-zinc-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.05] font-mono text-xs font-semibold tracking-tight text-zinc-100 transition-colors group-hover:border-white/30 group-hover:bg-white/[0.1]">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.05] font-mono text-xs font-semibold tracking-tight text-zinc-100 transition-colors group-hover:border-white/30 group-hover:bg-white/[0.1]">
               {PROFILE.initials}
             </span>
-            <span className="hidden font-mono text-xs font-medium tracking-tight text-zinc-300 transition-colors group-hover:text-white sm:inline">
-              {PROFILE.name}
-            </span>
-            <span className="sr-only sm:hidden"> — {PROFILE.name}</span>
+            <span className="sr-only"> — {PROFILE.name}</span>
           </Link>
 
           <ul className="flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.03] p-1 text-sm">

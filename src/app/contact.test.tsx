@@ -7,7 +7,7 @@ import { ROOT_METADATA } from "@/lib/seo";
 import HomePage, { metadata as homeMetadata } from "./page";
 
 describe("Contact section on Home route (/)", () => {
-  it("renders the contact section with verified Email, Phone, LinkedIn, and GitHub links", () => {
+  it("renders Contact me action, Copy email, LinkedIn, and GitHub while hiding raw email and phone", () => {
     render(<HomePage />);
 
     const contactHeading = screen.getByRole("heading", {
@@ -24,15 +24,15 @@ describe("Contact section on Home route (/)", () => {
     });
     expect(contactMeLink).toHaveAttribute("href", "mailto:sfuyal59@gmail.com");
 
-    const emailLink = sectionScope.getByRole("link", {
-      name: /sfuyal59@gmail\.com/i,
-    });
-    expect(emailLink).toHaveAttribute("href", "mailto:sfuyal59@gmail.com");
-
-    const phoneLink = sectionScope.getByRole("link", {
-      name: /\+977-9861840424/i,
-    });
-    expect(phoneLink).toHaveAttribute("href", "tel:+977-9861840424");
+    expect(
+      sectionScope.queryByText(/sfuyal59@gmail\.com/i),
+    ).not.toBeInTheDocument();
+    expect(
+      sectionScope.queryByText(/\+977-9861840424/i),
+    ).not.toBeInTheDocument();
+    expect(
+      sectionScope.queryByRole("link", { name: /\+977-9861840424/i }),
+    ).not.toBeInTheDocument();
 
     const linkedinLink = sectionScope.getByRole("link", {
       name: /LinkedIn/i,
