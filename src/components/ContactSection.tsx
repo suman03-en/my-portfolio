@@ -35,14 +35,7 @@ export function ContactSection() {
         </div>
 
         <div className="space-y-3 md:space-y-0 md:divide-y md:divide-white/[0.08]">
-          <div className="flex flex-col gap-3.5 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:flex-row sm:items-center sm:justify-between md:rounded-none md:border-0 md:bg-transparent md:p-0 md:pb-5">
-            <div className="min-w-0 space-y-0.5 text-left">
-              <p className="font-mono text-xs text-zinc-500">Direct</p>
-              <p className="text-sm font-medium text-zinc-200">
-                Open your email client or copy address
-              </p>
-            </div>
-
+          <div className="pb-1 md:pb-5">
             <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center">
               <a
                 href={`mailto:${PROFILE.email}`}

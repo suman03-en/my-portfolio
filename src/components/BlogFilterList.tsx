@@ -31,6 +31,12 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
     return posts.filter((post) => post.tags.includes(selectedTag));
   }, [posts, selectedTag]);
 
+  function handleTagSelect(tag: string) {
+    setSelectedTag((current) =>
+      current === tag && tag !== ALL_TAG ? ALL_TAG : tag,
+    );
+  }
+
   return (
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-col gap-2.5 border-b border-white/[0.08] pb-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-4">
@@ -46,8 +52,8 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
                 key={tag}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSelectedTag(tag)}
-                className={`inline-flex min-h-11 shrink-0 items-center rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors sm:rounded-md sm:border-transparent sm:px-3 ${
+                onClick={() => handleTagSelect(tag)}
+                className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors sm:rounded-md sm:border-transparent sm:px-3 ${
                   isSelected
                     ? "border-emerald-500/35 bg-white/[0.08] font-medium text-emerald-300"
                     : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100 sm:bg-transparent"
@@ -105,10 +111,29 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
                     {post.summary}
                   </p>
 
-                  <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-0.5 font-mono text-xs text-zinc-500">
-                    {post.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
+                  <ul
+                    aria-label={`${post.title} tags`}
+                    className="flex flex-wrap gap-1.5 pt-1 font-mono text-xs"
+                  >
+                    {post.tags.map((tag) => {
+                      const isActive = selectedTag === tag;
+                      return (
+                        <li key={tag}>
+                          <button
+                            type="button"
+                            aria-pressed={isActive}
+                            onClick={() => handleTagSelect(tag)}
+                            className={`inline-flex min-h-7 cursor-pointer items-center rounded-md border px-2 py-0.5 transition-colors ${
+                              isActive
+                                ? "border-emerald-500/35 bg-white/[0.08] font-medium text-emerald-300"
+                                : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-100"
+                            }`}
+                          >
+                            {tag}
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </article>

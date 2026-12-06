@@ -98,6 +98,20 @@ describe("Blog route (/blog)", () => {
     expect(
       screen.getByText(/Building an HTTP\/1\.1 Parser and Config Lexer from Scratch in Python/i),
     ).toBeInTheDocument();
+
+    // Clicking a tag directly inside an article card also filters, and re-clicking clears to All
+    const cardDockerButtons = screen.getAllByRole("button", { name: "Docker" });
+    await user.click(cardDockerButtons[cardDockerButtons.length - 1]);
+    expect(
+      screen.getByText(/Real-Time Chat Architecture with Django Channels, WebSockets, and Redis/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Django vs FastAPI/i),
+    ).not.toBeInTheDocument();
+
+    const activeDockerButtons = screen.getAllByRole("button", { name: "Docker" });
+    await user.click(activeDockerButtons[activeDockerButtons.length - 1]);
+    expect(allButton).toHaveAttribute("aria-pressed", "true");
   });
 
   it("renders a Latest Writing preview on / linking to the 2 newest posts and /blog", () => {
