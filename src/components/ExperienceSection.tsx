@@ -8,7 +8,7 @@ export function ExperienceSection() {
       id="experience"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
-      <Reveal>
+      <Reveal className="scroll-reveal">
         <SectionHeader
           index="01"
           eyebrow="Track Record"
@@ -16,10 +16,12 @@ export function ExperienceSection() {
         />
 
         <ul className="grid gap-4 md:grid-cols-2">
-          {EXPERIENCES.map((item) => (
+          {EXPERIENCES.map((item, idx) => (
             <li
               key={item.index}
-              className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.16]"
+              className={`relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.16] ${
+                idx === 0 ? "border-l-2 border-l-emerald-400/70" : ""
+              }`}
             >
               <div>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">

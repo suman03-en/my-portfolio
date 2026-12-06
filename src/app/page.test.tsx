@@ -40,6 +40,12 @@ describe("Home route (/)", () => {
     expect(portrait.getAttribute("src")).toContain(
       "suman_phuyal_photo-transparent.png",
     );
+    expect(portrait).toHaveAttribute("fetchpriority", "high");
+
+    const exploreLink = heroQueries.getByRole("link", {
+      name: /Explore Work/i,
+    });
+    expect(exploreLink).toHaveAttribute("href", "#projects");
 
     const resumeLink = heroQueries.getByRole("link", { name: /^Resume$/i });
     expect(resumeLink).toHaveAttribute("href", "/CV_Suman_Phuyal_V3.pdf");

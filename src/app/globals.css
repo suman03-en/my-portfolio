@@ -31,6 +31,14 @@ body {
   overflow-x: clip;
 }
 
+/* Subtle architectural blueprint grid for the front-page hero backdrop */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
 /* Accessible focus rings */
 :where(a:any-link, button, summary, [tabindex]):focus-visible {
   outline: 2px solid #34d399;
@@ -76,8 +84,52 @@ body {
   }
 }
 
+@keyframes scroll-progress-scale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-section-entry {
+  entry 0% {
+    opacity: 0.45;
+    transform: translateY(14px);
+  }
+  entry 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .animate-fade-up {
     animation: fade-up-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 60;
+      pointer-events: none;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #34d399, #22d3ee, #818cf8);
+      animation: scroll-progress-scale auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .scroll-reveal {
+      animation: scroll-section-entry auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }

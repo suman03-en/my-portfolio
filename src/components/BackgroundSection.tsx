@@ -13,7 +13,7 @@ export function BackgroundSection() {
       id="background"
       className="mx-auto max-w-4xl scroll-mt-20 border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
-      <Reveal>
+      <Reveal className="scroll-reveal">
         <SectionHeader
           index="03"
           eyebrow="Credentials & Toolkit"

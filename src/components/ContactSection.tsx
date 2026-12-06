@@ -20,8 +20,8 @@ export function ContactSection() {
       id="contact"
       className="mx-auto max-w-4xl border-t border-white/[0.08] px-6 py-14 sm:py-16"
     >
-      <Reveal>
-        <div className="space-y-8">
+      <Reveal className="scroll-reveal">
+        <div className="space-y-8 rounded-2xl border border-white/[0.08] bg-gradient-to-b from-[#111113] to-[#09090b] p-6 sm:p-8">
         <div className="space-y-3 text-center sm:text-left">
           <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
             Contact
@@ -139,7 +139,7 @@ export function ContactSection() {
             </a>
           </div>
         </div>
-      </div>
+        </div>
       </Reveal>
     </section>
   );

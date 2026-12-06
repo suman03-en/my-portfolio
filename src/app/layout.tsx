@@ -23,6 +23,7 @@ export default function RootLayout({
       className={`${GeistSans.variable} ${GeistMono.variable} dark`}
     >
       <body className="min-h-screen bg-[#09090b] font-sans text-zinc-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-200">
+        <div className="scroll-progress" aria-hidden="true" />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
