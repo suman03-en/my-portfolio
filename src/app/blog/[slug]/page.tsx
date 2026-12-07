@@ -28,26 +28,29 @@ const mdxComponents = {
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <h2
       {...props}
-      className="mt-12 mb-4 scroll-mt-24 border-b border-white/[0.08] pb-2 text-2xl font-semibold tracking-tight text-zinc-50"
+      className="mt-12 mb-4 scroll-mt-24 border-b border-[#161614]/12 pb-2 font-serif text-3xl font-normal tracking-tight text-[#161614]"
     />
   ),
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <h3
       {...props}
-      className="mt-8 mb-3 scroll-mt-24 text-lg font-semibold tracking-tight text-zinc-100"
+      className="mt-8 mb-3 scroll-mt-24 font-sans text-lg font-semibold tracking-tight text-[#161614]"
     />
   ),
   p: (props: ComponentPropsWithoutRef<"p">) => (
     <p
       {...props}
-      className="my-5 text-[15px] leading-7 text-zinc-300 sm:text-base sm:leading-7"
+      className="my-5 text-[15px] leading-7 text-[#2D2C28] sm:text-base sm:leading-7"
     />
   ),
   ul: (props: ComponentPropsWithoutRef<"ul">) => (
-    <ul {...props} className="my-5 list-disc space-y-2 pl-6 text-zinc-300" />
+    <ul {...props} className="my-5 list-disc space-y-2 pl-6 text-[#2D2C28]" />
   ),
   ol: (props: ComponentPropsWithoutRef<"ol">) => (
-    <ol {...props} className="my-5 list-decimal space-y-2 pl-6 text-zinc-300" />
+    <ol
+      {...props}
+      className="my-5 list-decimal space-y-2 pl-6 text-[#2D2C28]"
+    />
   ),
   li: (props: ComponentPropsWithoutRef<"li">) => (
     <li {...props} className="leading-7" />
@@ -55,17 +58,17 @@ const mdxComponents = {
   a: (props: ComponentPropsWithoutRef<"a">) => (
     <a
       {...props}
-      className="text-emerald-300 underline decoration-emerald-500/40 underline-offset-4 transition-colors hover:text-emerald-200 hover:decoration-emerald-300"
+      className="font-medium text-[#1B4332] underline decoration-[#1B4332]/40 underline-offset-4 transition-colors hover:text-[#143326] hover:decoration-[#1B4332]"
     />
   ),
   blockquote: (props: ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
       {...props}
-      className="my-6 border-l-2 border-emerald-500/50 pl-4 italic text-zinc-400"
+      className="my-6 rounded-r-xl border-l-2 border-[#1B4332] bg-[#EFECE5]/75 py-3 pr-4 pl-4 italic text-[#52514B]"
     />
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong {...props} className="font-semibold text-zinc-100" />
+    <strong {...props} className="font-semibold text-[#161614]" />
   ),
   pre: (props: ComponentPropsWithoutRef<"pre">) => <CodeBlock {...props} />,
   code: (
@@ -80,7 +83,7 @@ const mdxComponents = {
     return (
       <code
         {...props}
-        className="rounded border border-white/[0.08] bg-[#111113] px-1.5 py-0.5 font-mono text-[0.875em] text-zinc-200"
+        className="rounded border border-[#161614]/12 bg-[#EFECE5] px-1.5 py-0.5 font-mono text-[0.875em] text-[#1B4332]"
       />
     );
   },
@@ -166,21 +169,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   });
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-20">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
       <div className="mb-6 sm:mb-8">
         <Link
           href="/blog"
-          className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-zinc-400 transition-colors hover:text-zinc-100"
+          className="inline-flex min-h-11 items-center gap-2 font-mono text-xs font-medium text-[#4A4943] transition-colors hover:text-[#1B4332]"
         >
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Back to blog</span>
         </Link>
       </div>
 
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-12">
-        <article className="min-w-0 max-w-3xl">
-          <header className="space-y-4 border-b border-white/[0.08] pb-8">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-zinc-400">
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+        <article className="min-w-0 max-w-[65ch]">
+          <header className="space-y-4 border-b border-[#161614]/12 pb-8">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#4A4943]">
               <time dateTime={post.publishedAt}>
                 {formatPostDate(post.publishedAt)}
               </time>
@@ -188,17 +191,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>{post.readingTimeText}</span>
             </div>
 
-            <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
+            <h1 className="font-serif text-4xl font-normal leading-[1.08] tracking-tight text-[#161614] sm:text-5xl">
               {post.title}
             </h1>
 
-            <p className="text-base leading-relaxed text-zinc-400">
+            <p className="text-base leading-relaxed text-[#4A4943]">
               {post.summary}
             </p>
 
-            <ul className="flex flex-wrap gap-x-3 gap-y-1 pt-1 font-mono text-xs text-zinc-400">
+            <ul className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
               {post.tags.map((tag) => (
-                <li key={tag}>{tag}</li>
+                <li
+                  key={tag}
+                  className="rounded-md border border-[#161614]/12 bg-[#EFECE5] px-2.5 py-0.5 text-[#1B4332]"
+                >
+                  {tag}
+                </li>
               ))}
             </ul>
           </header>

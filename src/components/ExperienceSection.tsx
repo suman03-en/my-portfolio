@@ -4,52 +4,59 @@ import { EXPERIENCES } from "@/data/portfolio";
 
 export function ExperienceSection() {
   return (
-    <section
-      id="experience"
-      className="mx-auto max-w-4xl scroll-mt-24 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
-    >
-      <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
-        <SectionHeader title="Experience" />
+    <section id="experience" className="scroll-mt-24">
+      <Reveal className="space-y-6">
+        <SectionHeader eyebrow="01 · Timeline" title="Experience" />
 
-        <ul className="space-y-3 md:space-y-0 md:divide-y md:divide-white/[0.08]">
+        <ul className="space-y-4">
           {EXPERIENCES.map((item) => (
             <li
               key={item.index}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-5 md:first:pt-0 md:last:pb-0"
+              className="space-y-4 rounded-2xl border border-[#161614]/12 bg-[#FAF8F4] p-5 transition-colors duration-200 hover:border-[#1B4332]/35 sm:p-6"
             >
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <h3 className="text-base font-medium tracking-tight text-zinc-100">
+                  <h3 className="font-serif text-2xl font-normal tracking-tight text-[#161614]">
                     {item.role}
                   </h3>
-                  <p className="text-sm text-zinc-300">
+                  <p className="mt-0.5 text-sm font-medium text-[#2D2C28]">
                     {item.company}
                     {item.location ? (
-                      <span className="text-zinc-500"> · {item.location}</span>
+                      <span className="font-normal text-[#4A4943]">
+                        {" "}
+                        · {item.location}
+                      </span>
                     ) : null}
                   </p>
                 </div>
 
-                <span className="inline-flex w-fit rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-zinc-400 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-xs sm:text-zinc-500">
+                <span className="inline-flex w-fit shrink-0 rounded-full border border-[#161614]/12 bg-[#EFECE5] px-3 py-1 font-mono text-[11px] font-medium text-[#4A4943]">
                   {item.period}
                 </span>
               </div>
 
-              <ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-400 sm:space-y-1.5">
+              <ul className="space-y-2 text-sm leading-relaxed text-[#4A4943]">
                 {item.highlights.map((highlight) => (
                   <li key={highlight} className="flex gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-zinc-600"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1B4332]"
                     />
                     <span>{highlight}</span>
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-500 sm:mt-2.5">
-                {item.tags.join(" · ")}
-              </p>
+              <ul className="flex flex-wrap gap-2 font-mono text-[11px]">
+                {item.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-md border border-[#161614]/10 bg-[#EFECE5]/80 px-2.5 py-1 text-[#2D2C28]"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>

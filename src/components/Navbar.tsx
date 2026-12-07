@@ -24,8 +24,8 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto max-w-4xl px-4 sm:px-6">
-      <div className="flex items-center justify-between gap-2 rounded-full border border-white/[0.1] bg-[#0d0d10]/85 px-2.5 py-1.5 shadow-lg shadow-black/40 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[#161614]/12 bg-[#F7F5F0]/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6">
         <nav
           aria-label="Primary"
           className="flex flex-1 items-center justify-between gap-2 sm:gap-4"
@@ -33,15 +33,13 @@ export function Navbar() {
           <Link
             href="/"
             onClick={handleSameRouteHomeClick}
-            className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-1 text-zinc-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
+            className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-[#161614]/15 bg-[#EFECE5] px-2.5 font-mono text-xs font-semibold tracking-wider text-[#161614] transition-colors duration-200 hover:border-[#1B4332]/45 hover:bg-[#1B4332] hover:text-[#F7F5F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.05] font-mono text-xs font-semibold tracking-tight text-zinc-100 transition-colors group-hover:border-white/30 group-hover:bg-white/[0.1]">
-              {PROFILE.initials}
-            </span>
+            <span>{PROFILE.initials}</span>
             <span className="sr-only"> — {PROFILE.name}</span>
           </Link>
 
-          <ul className="flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.03] p-1 text-sm">
+          <ul className="flex items-center gap-1 rounded-full border border-[#161614]/12 bg-[#EFECE5]/80 p-1 text-sm">
             {NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -57,12 +55,12 @@ export function Navbar() {
                       item.href === "/" ? handleSameRouteHomeClick : undefined
                     }
                     aria-current={isActive ? "page" : undefined}
-                    className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 aria-[current=page]:bg-zinc-100 aria-[current=page]:font-medium aria-[current=page]:text-zinc-950 aria-[current=page]:shadow-sm sm:px-4"
+                    className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 font-medium text-[#52514B] transition-colors hover:text-[#161614] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332] aria-[current=page]:bg-[#1B4332] aria-[current=page]:text-[#F7F5F0] sm:px-4"
                   >
                     {isActive ? (
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-600"
+                        className="h-1.5 w-1.5 rounded-full bg-[#F7F5F0]"
                       />
                     ) : null}
                     <span>{item.label}</span>
@@ -73,7 +71,7 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <VersionSwitcher currentVersion="v2" />
+        <VersionSwitcher currentVersion="v3" />
       </div>
     </header>
   );

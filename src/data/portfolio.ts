@@ -93,13 +93,13 @@ export const SITE_VERSIONS: SiteVersion[] = [
   {
     id: "v2",
     label: "v2",
-    title: "Obsidian (Default)",
+    title: "Obsidian",
     url: "https://v2.sumanphuyal.com.np",
   },
   {
     id: "v3",
     label: "v3",
-    title: "Warm Stone Editorial",
+    title: "Warm Stone Editorial (Default)",
     url: "https://v3.sumanphuyal.com.np",
   },
 ];

@@ -91,9 +91,10 @@ describe("Home route (/)", () => {
     expect(
       within(nav).queryByRole("link", { name: /Resume/i }),
     ).not.toBeInTheDocument();
+    expect(within(nav).queryByText(/Backend Systems/i)).not.toBeInTheDocument();
 
     const versionButton = screen.getByRole("button", {
-      name: /Portfolio version: v2/i,
+      name: /Portfolio version: v3/i,
     });
     expect(versionButton).toHaveAttribute("aria-expanded", "false");
     await user.click(versionButton);

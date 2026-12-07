@@ -3,8 +3,8 @@ import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] py-8 sm:py-10">
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:text-left">
+    <footer className="border-t border-[#161614]/12 bg-[#EFECE5]/50 py-8 sm:py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 text-center text-xs text-[#4A4943] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:text-left">
         <p>&copy; 2026 {PROFILE.name} — Crafted with creativity and code.</p>
 
         <nav
@@ -15,7 +15,7 @@ export function Footer() {
             <Link
               key={item.href}
               href={item.href}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
+              className="inline-flex min-h-11 items-center font-medium transition-colors hover:text-[#1B4332]"
             >
               {item.label}
             </Link>
@@ -24,7 +24,7 @@ export function Footer() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
+            className="inline-flex min-h-11 items-center font-medium transition-colors hover:text-[#1B4332]"
           >
             GitHub
           </a>
@@ -32,7 +32,7 @@ export function Footer() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
+            className="inline-flex min-h-11 items-center font-medium transition-colors hover:text-[#1B4332]"
           >
             LinkedIn
           </a>

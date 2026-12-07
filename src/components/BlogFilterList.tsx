@@ -38,12 +38,12 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-6">
-      <div className="flex flex-col gap-2.5 border-b border-white/[0.08] pb-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:pb-4">
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 border-b border-[#161614]/10 pb-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="Filter posts by tag"
-          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+          className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {tags.map((tag) => {
             const isSelected = selectedTag === tag;
@@ -53,10 +53,10 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => handleTagSelect(tag)}
-                className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors sm:rounded-md sm:border-transparent sm:px-3 ${
+                className={`inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border px-4 py-1.5 font-mono text-xs font-medium transition-colors duration-200 ${
                   isSelected
-                    ? "border-emerald-500/35 bg-white/[0.08] font-medium text-emerald-300"
-                    : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100 sm:bg-transparent"
+                    ? "border-[#1B4332] bg-[#1B4332] text-[#F7F5F0]"
+                    : "border-[#161614]/12 bg-[#EFECE5]/80 text-[#2D2C28] hover:border-[#1B4332]/45 hover:text-[#161614]"
                 }`}
               >
                 {tag}
@@ -65,77 +65,75 @@ export function BlogFilterList({ posts }: BlogFilterListProps) {
           })}
         </div>
 
-        <p aria-live="polite" className="font-mono text-xs text-zinc-500">
+        <p aria-live="polite" className="font-mono text-xs text-[#4A4943]">
           {filteredPosts.length}{" "}
           {filteredPosts.length === 1 ? "article" : "articles"}
         </p>
       </div>
 
       {filteredPosts.length === 0 ? (
-        <p className="py-8 text-sm text-zinc-400">
+        <p className="py-8 text-sm text-[#4A4943]">
           No published articles found for tag &ldquo;{selectedTag}&rdquo;.
         </p>
       ) : (
-        <ul className="space-y-3 sm:space-y-0 sm:divide-y sm:divide-white/[0.08]">
+        <ul className="grid gap-4 md:grid-cols-2">
           {filteredPosts.map((post) => (
             <li
               key={post.slug}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-6 sm:first:pt-2"
+              className="rounded-2xl border border-[#161614]/12 bg-[#FAF8F4] p-5 transition-colors duration-200 hover:border-[#1B4332]/40 sm:p-6"
             >
-              <article className="grid gap-2 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
-                <div className="flex items-center gap-2 font-mono text-xs text-zinc-500 sm:flex-col sm:items-start sm:gap-0.5">
-                  <time dateTime={post.publishedAt}>
-                    {formatPostDate(post.publishedAt)}
-                  </time>
-                  <span aria-hidden="true" className="sm:hidden">
-                    ·
-                  </span>
-                  <span>{post.readingTimeText}</span>
-                </div>
+              <article className="flex h-full flex-col justify-between space-y-4">
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-2 font-mono text-xs text-[#4A4943]">
+                    <time dateTime={post.publishedAt}>
+                      {formatPostDate(post.publishedAt)}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.readingTimeText}</span>
+                  </div>
 
-                <div className="space-y-2">
-                  <h2 className="text-lg font-medium tracking-tight text-zinc-100 sm:text-xl">
+                  <h2 className="font-serif text-2xl font-normal leading-snug tracking-tight text-[#161614] sm:text-[1.65rem]">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="group inline-flex items-baseline gap-1.5 transition-colors hover:text-emerald-300"
+                      className="group inline-flex items-baseline gap-1.5 transition-colors hover:text-[#1B4332]"
                     >
                       <span>{post.title}</span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-300"
+                        className="h-3.5 w-3.5 shrink-0 text-[#4A4943] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1B4332]"
                       />
                     </Link>
                   </h2>
 
-                  <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">
+                  <p className="text-sm leading-relaxed text-[#4A4943]">
                     {post.summary}
                   </p>
-
-                  <ul
-                    aria-label={`${post.title} tags`}
-                    className="flex flex-wrap gap-1.5 pt-1 font-mono text-xs"
-                  >
-                    {post.tags.map((tag) => {
-                      const isActive = selectedTag === tag;
-                      return (
-                        <li key={tag}>
-                          <button
-                            type="button"
-                            aria-pressed={isActive}
-                            onClick={() => handleTagSelect(tag)}
-                            className={`inline-flex min-h-7 cursor-pointer items-center rounded-md border px-2 py-0.5 transition-colors ${
-                              isActive
-                                ? "border-emerald-500/35 bg-white/[0.08] font-medium text-emerald-300"
-                                : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-100"
-                            }`}
-                          >
-                            {tag}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
                 </div>
+
+                <ul
+                  aria-label={`${post.title} tags`}
+                  className="flex flex-wrap gap-2 pt-1 font-mono text-xs"
+                >
+                  {post.tags.map((tag) => {
+                    const isActive = selectedTag === tag;
+                    return (
+                      <li key={tag}>
+                        <button
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => handleTagSelect(tag)}
+                          className={`inline-flex min-h-8 cursor-pointer items-center rounded-md border px-2.5 py-1 font-medium transition-colors duration-200 ${
+                            isActive
+                              ? "border-[#1B4332] bg-[#1B4332] text-[#F7F5F0]"
+                              : "border-[#161614]/12 bg-[#EFECE5]/80 text-[#2D2C28] hover:border-[#1B4332]/45 hover:text-[#1B4332]"
+                          }`}
+                        >
+                          {tag}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </article>
             </li>
           ))}

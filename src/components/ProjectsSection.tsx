@@ -5,12 +5,10 @@ import { PROFILE, PROJECTS } from "@/data/portfolio";
 
 export function ProjectsSection() {
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-4xl scroll-mt-24 border-t border-white/[0.08] px-4 py-10 sm:px-6 sm:py-16"
-    >
-      <Reveal className="grid gap-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+    <section id="projects" className="scroll-mt-24">
+      <Reveal className="space-y-6">
         <SectionHeader
+          eyebrow="02 · Selected Systems"
           title="Projects"
           description="Backend systems, real-time messaging, and protocol internals."
           action={
@@ -18,7 +16,7 @@ export function ProjectsSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1 text-xs text-zinc-400 underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100 hover:decoration-white/50"
+              className="inline-flex min-h-11 items-center gap-1 font-mono text-xs font-medium text-[#1B4332] underline decoration-[#1B4332]/35 underline-offset-4 transition-colors hover:text-[#143326] hover:decoration-[#1B4332]"
             >
               <span>GitHub Profile</span>
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -26,77 +24,88 @@ export function ProjectsSection() {
           }
         />
 
-        <ul className="space-y-3 md:space-y-0 md:divide-y md:divide-white/[0.08]">
+        <ul className="grid gap-4 md:grid-cols-2">
           {PROJECTS.map((project) => (
             <li
               key={project.slug}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-5 md:first:pt-0 md:last:pb-0"
+              className="flex flex-col justify-between space-y-4 rounded-2xl border border-[#161614]/12 bg-[#FAF8F4] p-5 transition-colors duration-200 hover:border-[#1B4332]/40 sm:p-6"
             >
-              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5 sm:items-baseline">
-                <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2.5">
-                  <h3 className="text-base font-medium tracking-tight text-zinc-100">
-                    {project.title}
-                  </h3>
-                  <span className="font-mono text-xs text-zinc-500">
-                    {project.subtitle}
-                  </span>
-                </div>
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif text-2xl font-normal tracking-tight text-[#161614]">
+                      {project.title}
+                    </h3>
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#4A4943]">
+                      {project.subtitle}
+                    </p>
+                  </div>
 
-                <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] sm:rounded-none sm:border-0 sm:p-0 sm:text-xs ${
-                      project.status.tone === "archive"
-                        ? "border-white/[0.08] text-zinc-500"
-                        : "border-emerald-500/25 bg-emerald-500/5 text-emerald-400 sm:bg-transparent"
-                    }`}
-                  >
-                    {project.status.tone !== "archive" ? (
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-emerald-400"
-                      />
-                    ) : null}
-                    <span>{project.status.label}</span>
-                  </span>
-
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1 font-mono text-xs text-zinc-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                        project.status.tone === "archive"
+                          ? "border-[#161614]/12 bg-[#EFECE5] text-[#4A4943]"
+                          : "border-[#1B4332]/25 bg-[#1B4332]/10 text-[#1B4332]"
+                      }`}
                     >
-                      <span>Live</span>
-                      <span className="sr-only"> — {project.title}</span>
-                      <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
-                    </a>
-                  ) : null}
+                      {project.status.tone !== "archive" ? (
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#1B4332]"
+                        />
+                      ) : null}
+                      <span>{project.status.label}</span>
+                    </span>
+
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1 font-mono text-xs font-medium text-[#1B4332] underline decoration-[#1B4332]/35 underline-offset-4 transition-colors hover:text-[#143326] hover:decoration-[#1B4332]"
+                      >
+                        <span>Live</span>
+                        <span className="sr-only"> — {project.title}</span>
+                        <ArrowUpRight aria-hidden="true" className="h-3 w-3" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
+
+                <p className="text-sm leading-relaxed text-[#4A4943]">
+                  {project.description}
+                </p>
               </div>
 
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400 sm:mt-1.5">
-                {project.description}
-              </p>
-
-              <p className="mt-2.5 font-mono text-xs leading-relaxed text-zinc-500">
-                {project.tags.join(" · ")}
-              </p>
-
-              <details className="disclosure group mt-2.5 border-t border-white/[0.06] pt-2 md:mt-2 md:border-t-0 md:pt-0">
-                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-200 [&::-webkit-details-marker]:hidden">
-                  <ChevronRight
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 text-zinc-500 transition-transform duration-200 group-open:rotate-90"
-                  />
-                  <span>Architecture notes</span>
-                </summary>
-
-                <ul className="mt-2 space-y-1.5 border-l border-white/[0.08] pl-3.5 text-xs leading-relaxed text-zinc-400">
-                  {project.architectureHighlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
+              <div className="space-y-3">
+                <ul className="flex flex-wrap gap-2 font-mono text-[11px]">
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-md border border-[#161614]/10 bg-[#EFECE5]/80 px-2.5 py-0.5 text-[#2D2C28]"
+                    >
+                      {tag}
+                    </li>
                   ))}
                 </ul>
-              </details>
+
+                <details className="disclosure group border-t border-[#161614]/10 pt-2">
+                  <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-mono text-xs font-medium text-[#2D2C28] transition-colors hover:text-[#1B4332] [&::-webkit-details-marker]:hidden">
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-[#1B4332] transition-transform duration-200 group-open:rotate-90"
+                    />
+                    <span>Architecture notes</span>
+                  </summary>
+
+                  <ul className="mt-2 space-y-1.5 border-l-2 border-[#1B4332]/35 pl-3 text-xs leading-relaxed text-[#4A4943]">
+                    {project.architectureHighlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
             </li>
           ))}
         </ul>
