@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
-import { SITE_VERSIONS, type SiteVersion } from "@/data/portfolio";
+import { ArrowUpRight, Check, ChevronDown, Home } from "lucide-react";
+import {
+  MAIN_SITE_URL,
+  SITE_VERSIONS,
+  type SiteVersion,
+} from "@/data/portfolio";
 
 interface VersionSwitcherProps {
   currentVersion: SiteVersion["id"];
@@ -70,7 +74,7 @@ export function VersionSwitcher({ currentVersion }: VersionSwitcherProps) {
           id={panelId}
           role="group"
           aria-label="Portfolio versions"
-          className="absolute right-0 top-full z-50 mt-2 w-60 rounded-2xl border border-white/[0.12] bg-[#111114]/95 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-md"
+          className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-white/[0.12] bg-[#111114]/95 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-md"
         >
           <p className="px-2.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-widest text-zinc-500">
             Switch Version
@@ -118,6 +122,30 @@ export function VersionSwitcher({ currentVersion }: VersionSwitcherProps) {
               );
             })}
           </ul>
+
+          <div className="mt-1.5 border-t border-white/[0.08] pt-1.5">
+            <a
+              href={MAIN_SITE_URL}
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-emerald-300 transition-colors hover:bg-white/[0.06]"
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                <Home aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-xs font-semibold">
+                    Return to main site
+                  </span>
+                  <span className="truncate font-mono text-[10px] text-zinc-400">
+                    sumanphuyal.com.np
+                  </span>
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 shrink-0 text-zinc-500"
+              />
+            </a>
+          </div>
         </div>
       ) : null}
     </div>
