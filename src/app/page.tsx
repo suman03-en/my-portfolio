@@ -25,7 +25,7 @@ export default function HomePage() {
   const latestPosts = getAllPosts().slice(0, 2);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-14 lg:py-12">
+    <div className="mx-auto max-w-6xl px-5 py-5 sm:px-6 sm:py-8 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)] lg:items-start lg:gap-14 lg:py-12">
       <aside className="lg:sticky lg:top-24">
         <Hero />
 
@@ -59,7 +59,7 @@ export default function HomePage() {
         </div>
       </aside>
 
-      <div className="mt-10 min-w-0 space-y-12 border-t border-[#161614]/12 pt-10 lg:mt-0 lg:space-y-16 lg:border-t-0 lg:border-l lg:border-[#161614]/12 lg:pl-14 lg:pt-0">
+      <div className="mt-8 min-w-0 space-y-10 border-t border-[#161614]/12 pt-8 sm:mt-10 sm:space-y-12 sm:pt-10 lg:mt-0 lg:space-y-16 lg:border-t-0 lg:border-l lg:border-[#161614]/12 lg:pl-14 lg:pt-0">
         <ExperienceSection />
         <ProjectsSection />
         <BackgroundSection />

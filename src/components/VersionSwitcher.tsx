@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, Home } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Home, Layers } from "lucide-react";
 import {
   MAIN_SITE_URL,
   SITE_VERSIONS,
@@ -60,7 +60,11 @@ export function VersionSwitcher({ currentVersion }: VersionSwitcherProps) {
         onClick={() => setOpen((prev) => !prev)}
         className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#161614]/15 bg-[#EFECE5] px-3 py-1 font-mono text-xs font-medium text-[#161614] transition-colors duration-200 hover:border-[#1B4332]/45 hover:text-[#1B4332] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B4332]"
       >
-        <span>{active.label}</span>
+        <Layers aria-hidden="true" className="h-3.5 w-3.5 text-[#1B4332]" />
+        <span>
+          <span className="hidden text-[#4A4943] sm:inline">Versions · </span>
+          {active.label}
+        </span>
         <ChevronDown
           aria-hidden="true"
           className={`h-3.5 w-3.5 text-[#4A4943] transition-transform duration-200 ${

@@ -110,7 +110,7 @@ export const PROFILE: Profile = {
   role: "Backend Developer · ECE Engineer",
   tagline: "I engineer systems from the socket up.",
   summary:
-    "Electronics, Communication & Information Engineering student at IOE Thapathali Campus — building from raw sockets and HTTP parsers to production Django APIs and real-time systems.",
+    "ECE student at IOE Thapathali building Django APIs, real-time WebSockets, and raw-socket systems.",
   currentlyExploring: "AI × Backend Systems",
   location: "Kathmandu, Nepal",
   portraitSrc: "/suman_phuyal_photo-transparent.png",
