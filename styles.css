@@ -1388,3 +1388,14 @@ noscript ~ * .approach-heading {
 .version-option.is-active i {
     color: var(--accent-2);
 }
+
+.version-menu-divider {
+    height: 1px;
+    margin: 0.35rem 0.25rem;
+    background: var(--border);
+}
+
+.version-option--main,
+.version-option--main i {
+    color: var(--accent-2);
+}
