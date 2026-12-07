@@ -90,6 +90,20 @@ describe("Home route (/)", () => {
     expect(
       within(nav).queryByRole("link", { name: /Resume/i }),
     ).not.toBeInTheDocument();
+    expect(within(nav).queryByText(/Backend Systems/i)).not.toBeInTheDocument();
+
+    const versionSwitcher = screen.getByRole("group", {
+      name: /Portfolio versions/i,
+    });
+    expect(
+      within(versionSwitcher).getByRole("link", { name: /v1/i }),
+    ).toHaveAttribute("href", "https://v1.sumanphuyal.com.np");
+    expect(
+      within(versionSwitcher).getByRole("link", { name: /v2/i }),
+    ).toHaveAttribute("href", "https://v2.sumanphuyal.com.np");
+    expect(
+      within(versionSwitcher).getByRole("link", { name: /v3/i }),
+    ).toHaveAttribute("href", "https://v3.sumanphuyal.com.np");
   });
 
   it("keeps only a single Resume download link across the entire landing page", () => {
