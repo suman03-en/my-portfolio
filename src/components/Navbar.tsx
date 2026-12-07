@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { VersionSwitcher } from "@/components/VersionSwitcher";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export function Navbar() {
@@ -24,11 +25,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-[max(0.75rem,env(safe-area-inset-top))] z-50 mx-auto max-w-4xl px-4 sm:px-6">
-      <nav
-        aria-label="Primary"
-        className="rounded-full border border-white/[0.1] bg-[#0d0d10]/85 px-2.5 py-1.5 shadow-lg shadow-black/40 backdrop-blur-md"
-      >
-        <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-2 rounded-full border border-white/[0.1] bg-[#0d0d10]/85 px-2.5 py-1.5 shadow-lg shadow-black/40 backdrop-blur-md">
+        <nav
+          aria-label="Primary"
+          className="flex flex-1 items-center justify-between gap-2 sm:gap-4"
+        >
           <Link
             href="/"
             onClick={handleSameRouteHomeClick}
@@ -56,7 +57,7 @@ export function Navbar() {
                       item.href === "/" ? handleSameRouteHomeClick : undefined
                     }
                     aria-current={isActive ? "page" : undefined}
-                    className="inline-flex min-h-9 items-center gap-2 rounded-full px-4 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 aria-[current=page]:bg-zinc-100 aria-[current=page]:font-medium aria-[current=page]:text-zinc-950 aria-[current=page]:shadow-sm"
+                    className="inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 py-1.5 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70 aria-[current=page]:bg-zinc-100 aria-[current=page]:font-medium aria-[current=page]:text-zinc-950 aria-[current=page]:shadow-sm sm:px-4"
                   >
                     {isActive ? (
                       <span
@@ -70,8 +71,10 @@ export function Navbar() {
               );
             })}
           </ul>
-        </div>
-      </nav>
+        </nav>
+
+        <VersionSwitcher currentVersion="v2" />
+      </div>
     </header>
   );
 }
