@@ -112,6 +112,9 @@ describe("Home route (/)", () => {
     expect(
       within(versionMenu).getByRole("link", { name: /v3/i }),
     ).toHaveAttribute("href", "https://v3.sumanphuyal.com.np");
+    expect(
+      within(versionMenu).getByRole("link", { name: /Return to main site/i }),
+    ).toHaveAttribute("href", "https://sumanphuyal.com.np");
 
     await user.keyboard("{Escape}");
     expect(versionButton).toHaveAttribute("aria-expanded", "false");

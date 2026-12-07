@@ -81,6 +81,8 @@ export interface SiteVersion {
   url: string;
 }
 
+export const MAIN_SITE_URL = "https://sumanphuyal.com.np";
+
 export const SITE_VERSIONS: SiteVersion[] = [
   {
     id: "v1",
