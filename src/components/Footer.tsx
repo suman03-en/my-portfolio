@@ -1,49 +1,42 @@
 import Link from "next/link";
-import { VersionSwitcher } from "@/components/VersionSwitcher";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
 
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.08] py-8 sm:py-10">
-      <div className="mx-auto max-w-4xl space-y-5 px-4 text-xs text-zinc-400 sm:px-6">
-        <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
-          <p>&copy; 2026 {PROFILE.name} — Crafted with creativity and code.</p>
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-3 px-4 text-center text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:text-left">
+        <p>&copy; 2026 {PROFILE.name} — Crafted with creativity and code.</p>
 
-          <nav
-            aria-label="Footer"
-            className="flex flex-wrap items-center justify-center gap-4 sm:justify-end"
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center justify-center gap-4 sm:justify-end"
+        >
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={PROFILE.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
           >
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
-            >
-              GitHub
-            </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
-            >
-              LinkedIn
-            </a>
-          </nav>
-        </div>
-
-        <div className="border-t border-white/[0.06] pt-4">
-          <VersionSwitcher currentVersion="v2" variant="detailed" />
-        </div>
+            GitHub
+          </a>
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center transition-colors hover:text-zinc-100"
+          >
+            LinkedIn
+          </a>
+        </nav>
       </div>
     </footer>
   );
