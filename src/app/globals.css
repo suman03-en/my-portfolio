@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --surface-bg: #09090b;
-  --border-hairline: rgba(255, 255, 255, 0.08);
+  color-scheme: light;
+  --surface-bg: #f7f5f0;
+  --surface-elevated: #efece5;
+  --surface-card: #faf8f4;
+  --ink-primary: #161614;
+  --ink-muted: #52514b;
+  --accent-forest: #1b4332;
+  --accent-forest-hover: #143326;
+  --border-hairline: rgba(22, 22, 20, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--surface-bg);
-  color: #f4f4f5;
+  color: var(--ink-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -25,7 +32,13 @@ html {
 
 body {
   background-color: var(--surface-bg);
-  color: #f4f4f5;
+  background-image: radial-gradient(
+    ellipse 80% 45% at 20% 0%,
+    rgba(27, 67, 50, 0.045),
+    transparent 65%
+  );
+  background-repeat: no-repeat;
+  color: var(--ink-primary);
   font-family: var(--font-sans);
   overflow-wrap: break-word;
   overflow-x: clip;
@@ -54,10 +67,22 @@ li {
   display: none;
 }
 
+/* Keep syntax-highlighted code plates consistently dark on warm light paper */
+pre[data-theme],
+div[data-rehype-pretty-code-figure] {
+  color-scheme: only dark;
+}
+
 /* Accessible focus rings */
 :where(a:any-link, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid #34d399;
+  outline: 2px solid var(--accent-forest);
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 
 /* Visually hidden utility that becomes visible when focused (skip link) */
@@ -80,9 +105,9 @@ li {
   z-index: 100;
   padding: 0.625rem 1rem;
   border-radius: 0.5rem;
-  background-color: #18181b;
-  color: #fafafa;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #161614;
+  color: #f7f5f0;
+  border: 1px solid rgba(22, 22, 20, 0.25);
   font-size: 0.875rem;
   font-weight: 500;
 }

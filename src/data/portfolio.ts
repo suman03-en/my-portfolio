@@ -74,6 +74,36 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Blog", href: "/blog" },
 ];
 
+export interface SiteVersion {
+  id: "v1" | "v2" | "v3";
+  label: string;
+  title: string;
+  url: string;
+}
+
+export const MAIN_SITE_URL = "https://sumanphuyal.com.np";
+
+export const SITE_VERSIONS: SiteVersion[] = [
+  {
+    id: "v1",
+    label: "v1",
+    title: "Classic Bento",
+    url: "https://v1.sumanphuyal.com.np",
+  },
+  {
+    id: "v2",
+    label: "v2",
+    title: "Obsidian",
+    url: "https://v2.sumanphuyal.com.np",
+  },
+  {
+    id: "v3",
+    label: "v3",
+    title: "Warm Stone Editorial (Default)",
+    url: "https://v3.sumanphuyal.com.np",
+  },
+];
+
 export const PROFILE: Profile = {
   name: "Suman Phuyal",
   initials: "SP",

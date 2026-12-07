@@ -121,8 +121,8 @@ function TocLinks({
                 onClick={() => onSelect(heading.slug)}
                 className={`flex min-h-10 items-center rounded-md px-2 py-1 leading-relaxed transition-colors ${
                   isActive
-                    ? "bg-emerald-500/10 font-medium text-emerald-300"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
+                    ? "bg-[#1B4332]/12 font-medium text-[#1B4332]"
+                    : "text-[#4A4943] hover:bg-[#EFECE5] hover:text-[#161614]"
                 }`}
               >
                 {heading.text}
@@ -144,8 +144,8 @@ function TocLinks({
                 heading.level === 3 ? "-ml-[29px] pl-[27px]" : ""
               } ${
                 isActive
-                  ? "border-emerald-400 font-medium text-zinc-50"
-                  : "border-transparent text-zinc-400 hover:text-zinc-200"
+                  ? "border-[#1B4332] font-medium text-[#161614]"
+                  : "border-transparent text-[#4A4943] hover:text-[#161614]"
               }`}
             >
               {heading.text}
@@ -165,17 +165,17 @@ export function MobileTableOfContents({ headings }: TableOfContentsProps) {
   }
 
   return (
-    <details className="disclosure group mt-6 rounded-lg border border-white/[0.08] lg:hidden">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-zinc-300 [&::-webkit-details-marker]:hidden">
+    <details className="disclosure group mt-6 rounded-xl border border-[#161614]/12 bg-[#FAF8F4] lg:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 py-2.5 font-mono text-xs uppercase tracking-widest text-[#161614] [&::-webkit-details-marker]:hidden">
         <span>On this page</span>
         <ChevronDown
           aria-hidden="true"
-          className="h-4 w-4 text-zinc-400 transition-transform group-open:rotate-180"
+          className="h-4 w-4 text-[#1B4332] transition-transform group-open:rotate-180"
         />
       </summary>
       <nav
         aria-label="On this page"
-        className="border-t border-white/[0.08] px-3 py-3"
+        className="border-t border-[#161614]/10 px-3 py-3"
       >
         <TocLinks
           headings={headings}
@@ -199,9 +199,9 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
     <aside className="hidden lg:block">
       <nav
         aria-label="Table of contents"
-        className="sticky top-24 space-y-3 border-l border-white/[0.08] pl-4"
+        className="sticky top-24 space-y-3 border-l border-[#161614]/12 pl-4"
       >
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-[#1B4332]">
           On this page
         </p>
         <TocLinks

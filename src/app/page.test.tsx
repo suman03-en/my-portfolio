@@ -62,7 +62,8 @@ describe("Home route (/)", () => {
     );
   });
 
-  it("renders minimalist primary navigation with only Home and Blog links (and zero Resume buttons)", () => {
+  it("renders minimalist primary navigation with only Home and Blog links (and zero Resume buttons)", async () => {
+    const user = userEvent.setup();
     render(
       <>
         <Navbar />
@@ -90,6 +91,33 @@ describe("Home route (/)", () => {
     expect(
       within(nav).queryByRole("link", { name: /Resume/i }),
     ).not.toBeInTheDocument();
+    expect(within(nav).queryByText(/Backend Systems/i)).not.toBeInTheDocument();
+
+    const versionButton = screen.getByRole("button", {
+      name: /Portfolio version: v3/i,
+    });
+    expect(versionButton).toHaveAttribute("aria-expanded", "false");
+    await user.click(versionButton);
+    expect(versionButton).toHaveAttribute("aria-expanded", "true");
+
+    const versionMenu = screen.getByRole("group", {
+      name: /Portfolio versions/i,
+    });
+    expect(
+      within(versionMenu).getByRole("link", { name: /v1/i }),
+    ).toHaveAttribute("href", "https://v1.sumanphuyal.com.np");
+    expect(
+      within(versionMenu).getByRole("link", { name: /v2/i }),
+    ).toHaveAttribute("href", "https://v2.sumanphuyal.com.np");
+    expect(
+      within(versionMenu).getByRole("link", { name: /v3/i }),
+    ).toHaveAttribute("href", "https://v3.sumanphuyal.com.np");
+    expect(
+      within(versionMenu).getByRole("link", { name: /Return to main site/i }),
+    ).toHaveAttribute("href", "https://sumanphuyal.com.np");
+
+    await user.keyboard("{Escape}");
+    expect(versionButton).toHaveAttribute("aria-expanded", "false");
   });
 
   it("keeps only a single Resume download link across the entire landing page", () => {
