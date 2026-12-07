@@ -150,3 +150,39 @@ document
       }
     });
   });
+
+
+// ─── Version switcher dropdown ──────────────────────────────────
+const versionDropdown = document.querySelector(".version-dropdown");
+const versionTrigger = document.querySelector(".version-trigger");
+const versionMenu = document.querySelector(".version-menu");
+
+if (versionDropdown && versionTrigger && versionMenu) {
+  const closeVersionMenu = (returnFocus = false) => {
+    versionMenu.hidden = true;
+    versionTrigger.setAttribute("aria-expanded", "false");
+    if (returnFocus) versionTrigger.focus();
+  };
+
+  versionTrigger.addEventListener("click", () => {
+    const isExpanded = versionTrigger.getAttribute("aria-expanded") === "true";
+    if (isExpanded) {
+      closeVersionMenu();
+    } else {
+      versionMenu.hidden = false;
+      versionTrigger.setAttribute("aria-expanded", "true");
+    }
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (!versionDropdown.contains(e.target) && !versionMenu.hidden) {
+      closeVersionMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !versionMenu.hidden) {
+      closeVersionMenu(true);
+    }
+  });
+}

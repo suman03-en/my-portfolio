@@ -33,10 +33,32 @@
       <button class="nav-menu-btn" aria-label="Open menu">
         <span></span><span></span>
       </button>
-      <div class="version-switcher" role="group" aria-label="Portfolio versions">
-        <a href="https://v1.sumanphuyal.com.np" class="version-pill is-active" aria-current="page">v1</a>
-        <a href="https://v2.sumanphuyal.com.np" class="version-pill">v2</a>
-        <a href="https://v3.sumanphuyal.com.np" class="version-pill">v3</a>
+      <div class="version-dropdown">
+        <button
+          type="button"
+          class="version-trigger"
+          aria-expanded="false"
+          aria-controls="v1-version-menu"
+          aria-label="Portfolio version: v1 — Classic Bento. Switch version"
+        >
+          <span>v1</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div id="v1-version-menu" class="version-menu" role="group" aria-label="Portfolio versions" hidden>
+          <p class="version-menu-label">Switch Version</p>
+          <a href="https://v1.sumanphuyal.com.np" class="version-option is-active" aria-current="page">
+            <span class="version-option-meta"><strong>v1</strong><span>Classic Bento</span></span>
+            <i class="fas fa-check" aria-hidden="true"></i>
+          </a>
+          <a href="https://v2.sumanphuyal.com.np" class="version-option">
+            <span class="version-option-meta"><strong>v2</strong><span>Obsidian (Default)</span></span>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+          <a href="https://v3.sumanphuyal.com.np" class="version-option">
+            <span class="version-option-meta"><strong>v3</strong><span>Warm Stone Editorial</span></span>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </nav>
 
@@ -488,12 +510,6 @@
     <footer class="footer">
       <div class="container">
         <p>&copy; 2026 Suman Phuyal — Crafted with creativity and code.</p>
-        <div class="footer-versions" role="group" aria-label="Portfolio versions">
-          <span class="footer-versions-label">Versions</span>
-          <a href="https://v1.sumanphuyal.com.np" class="version-pill is-active" aria-current="page">v1 · Classic Bento</a>
-          <a href="https://v2.sumanphuyal.com.np" class="version-pill">v2 · Obsidian (Default)</a>
-          <a href="https://v3.sumanphuyal.com.np" class="version-pill">v3 · Warm Stone Editorial</a>
-        </div>
       </div>
     </footer>
 
