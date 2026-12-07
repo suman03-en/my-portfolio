@@ -153,28 +153,37 @@ document
 
 
 // ─── Version switcher dropdown ──────────────────────────────────
-const versionDropdown = document.querySelector(".version-dropdown");
-const versionTrigger = document.querySelector(".version-trigger");
-const versionMenu = document.querySelector(".version-menu");
+(() => {
+  const versionDropdown = document.querySelector(".version-dropdown");
+  const versionTrigger = document.querySelector(".version-trigger");
+  const versionMenu = document.querySelector(".version-menu");
 
-if (versionDropdown && versionTrigger && versionMenu) {
+  if (!versionDropdown || !versionTrigger || !versionMenu) return;
+
   const closeVersionMenu = (returnFocus = false) => {
+    versionMenu.setAttribute("hidden", "");
     versionMenu.hidden = true;
     versionTrigger.setAttribute("aria-expanded", "false");
     if (returnFocus) versionTrigger.focus();
   };
 
-  versionTrigger.addEventListener("click", () => {
+  const openVersionMenu = () => {
+    versionMenu.removeAttribute("hidden");
+    versionMenu.hidden = false;
+    versionTrigger.setAttribute("aria-expanded", "true");
+  };
+
+  versionTrigger.addEventListener("click", (e) => {
+    e.stopPropagation();
     const isExpanded = versionTrigger.getAttribute("aria-expanded") === "true";
     if (isExpanded) {
       closeVersionMenu();
     } else {
-      versionMenu.hidden = false;
-      versionTrigger.setAttribute("aria-expanded", "true");
+      openVersionMenu();
     }
   });
 
-  document.addEventListener("pointerdown", (e) => {
+  document.addEventListener("click", (e) => {
     if (!versionDropdown.contains(e.target) && !versionMenu.hidden) {
       closeVersionMenu();
     }
@@ -185,4 +194,4 @@ if (versionDropdown && versionTrigger && versionMenu) {
       closeVersionMenu(true);
     }
   });
-}
+})();
