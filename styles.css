@@ -1269,3 +1269,55 @@ noscript ~ * .approach-heading {
         font-size: 1.75rem;
     }
 }
+
+
+/* =================================================================
+   Version Switcher
+   ================================================================= */
+.version-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-left: 0.35rem;
+    padding: 0.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.version-pill {
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.28rem 0.6rem;
+    border-radius: var(--r-pill);
+    transition: all 0.2s var(--ease);
+    white-space: nowrap;
+}
+
+.version-pill:hover {
+    color: var(--text-1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.version-pill.is-active {
+    color: #fff;
+    background: var(--accent);
+}
+
+.footer-versions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.footer-versions-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-2);
+}
