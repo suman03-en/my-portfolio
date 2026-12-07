@@ -9,7 +9,7 @@ export function Hero() {
     <section id="hero" aria-labelledby="hero-heading">
       <Reveal className="flex flex-col items-center space-y-4 text-center lg:items-start lg:text-left">
         <div className="shrink-0">
-          <div className="relative h-24 w-24 rounded-full border border-[#161614]/15 bg-[#EFECE5] p-1 shadow-sm sm:h-28 sm:w-28 lg:h-auto lg:w-auto lg:rounded-2xl lg:p-2">
+          <div className="relative h-44 w-36 rounded-2xl border border-[#161614]/15 bg-[#EFECE5] p-1.5 shadow-sm sm:h-48 sm:w-40 sm:p-2 lg:h-auto lg:w-auto">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -left-1.5 -top-1.5 hidden h-4 w-4 rounded-tl-lg border-l-2 border-t-2 border-[#1B4332] lg:block"
@@ -18,7 +18,7 @@ export function Hero() {
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-1.5 -right-1.5 hidden h-4 w-4 rounded-br-lg border-b-2 border-r-2 border-[#161614]/35 lg:block"
             />
-            <div className="relative h-full w-full overflow-hidden rounded-full border border-[#161614]/10 bg-[#E5E1D8] lg:h-52 lg:w-44 lg:rounded-xl lg:border-[#161614]/12">
+            <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#161614]/12 bg-[#E5E1D8] lg:h-52 lg:w-44">
               <Image
                 src={PROFILE.portraitSrc}
                 alt={PROFILE.portraitAlt}
